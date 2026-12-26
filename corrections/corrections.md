@@ -334,3 +334,15 @@ what was believed, what changed, the evidence.
   users, module location). Also: data/ is gitignored, so the staged
   instrument reference needs `git add -f data/census_mglive.py` to be
   tracked (the bulk staged registers stay ignored by design).
+- 75 (Dec 26 2026, Q5 RUN - THE DIFFERENTIAL GREEN, MY PIN-GATE WAS
+  WRONG): instrument and twin printed IDENTICAL censuses over the
+  live store from OPPOSITE traversal orders
+  (works=26237 authors=132911 mesh_edges=215270 qual_edges=130992
+  abstracts=17925) - the Q5 semantic agreement is EXACT. My twin
+  gated RED against the static P8 snapshot: the store is LIVE and
+  grew since Dec 22 (+20 works, +144 authors, +147 mesh_edges,
+  +124 quals - consistent with the engine's known refresh cadence;
+  abstracts EXACT at 17,925). LESSON: never pin a live store to a
+  static snapshot; the P8 numbers are the ANCHOR and the DIFFERENTIAL
+  is the verdict. Twin gate made differential-aware; the pin gate
+  removed.
