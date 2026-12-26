@@ -1,0 +1,100 @@
+== dfy/pf1_buf_to_n.dfy
+
+Dafny program verifier finished with 19 verified, 0 errors
+
+== dfy/pf2_xml_recognizer.dfy
+
+Dafny program verifier finished with 12 verified, 0 errors
+
+== dfy/pf3_counted_dedupe.dfy
+
+Dafny program verifier finished with 5 verified, 0 errors
+
+== dfy/pm1_census_semantics.dfy
+
+Dafny program verifier finished with 6 verified, 0 errors
+
+== dfy/pp1_traversal_fixpoint.dfy
+dfy/pp1_traversal_fixpoint.dfy(30,5): Warning: unusual indentation in body of forall (which ends at line 32, column 42); do you perhaps need parentheses?
+   |
+30 |   && forall v | 0 <= v < n :: v in adj
+   |      ^^^^^^
+
+dfy/pp1_traversal_fixpoint.dfy(51,2): Warning: Could not find a trigger for this quantifier. Without a trigger, the quantifier may cause brittle verification. To silence this warning, add an explicit trigger using the {:trigger} attribute. For more information, see the section on quantifier instantiation rules in the reference manual.
+   |
+51 |   set w | 0 <= w < n
+   |   ^^^
+
+dfy/pp1_traversal_fixpoint.dfy(123,32): Error: assertion might not hold
+    |
+123 |   assert CteFix({0}, 1, adj, 5) == {0, 1};
+    |                                 ^^
+
+dfy/pp1_traversal_fixpoint.dfy(124,32): Error: assertion might not hold
+    |
+124 |   assert CteFix({0}, 2, adj, 5) == {0, 1, 2};
+    |                                 ^^
+
+dfy/pp1_traversal_fixpoint.dfy(125,32): Error: assertion might not hold
+    |
+125 |   assert CteFix({0}, 3, adj, 5) == {0, 1, 2, 3};   // the fixpoint
+    |                                 ^^
+
+dfy/pp1_traversal_fixpoint.dfy(128,32): Error: assertion might not hold
+    |
+128 |   assert CteFix({4}, 3, adj, 5) == {4};
+    |                                 ^^
+
+
+Dafny program verifier finished with 8 verified, 4 errors
+
+== dfy/pr1_rubygraph_seams.dfy
+dfy/pr1_rubygraph_seams.dfy(49,2): Warning: Could not find a trigger for this quantifier. Without a trigger, the quantifier may cause brittle verification. To silence this warning, add an explicit trigger using the {:trigger} attribute. For more information, see the section on quantifier instantiation rules in the reference manual.
+   |
+49 | { set y | lo <= y <= hi }
+   |   ^^^
+
+dfy/pr1_rubygraph_seams.dfy(77,0): Error: a postcondition could not be proved on this return path
+   |
+77 | {
+   | ^
+
+dfy/pr1_rubygraph_seams.dfy(71,17): Related location: this is the postcondition that could not be proved
+   |
+71 |   ensures ok ==> forall y | lo <= y <= hi && Count({y}) > 0 ::
+   |                  ^^^^^^
+
+dfy/pr1_rubygraph_seams.dfy(219,21): Error: this invariant could not be proved to be maintained by the loop
+ Related message: loop invariant violation
+    |
+219 |     invariant writes ==
+    |                      ^^
+
+dfy/pr1_rubygraph_seams.dfy(240,0): Error: a postcondition could not be proved on this return path
+    |
+240 | {
+    | ^
+
+dfy/pr1_rubygraph_seams.dfy(238,10): Related location: this is the postcondition that could not be proved
+    |
+238 |   ensures forall r, s | 0 <= r < |recs| && 0 <= s < |recs| && r != s ::
+    |           ^^^^^^
+
+dfy/pr1_rubygraph_seams.dfy(347,24): Error: a precondition for this call could not be proved
+    |
+347 |   var s1, w1 := LoadOnce(store, recs);
+    |                         ^
+
+dfy/pr1_rubygraph_seams.dfy(183,54): Related location: this is the precondition that could not be proved
+    |
+183 |   requires |(set r | 0 <= r < |recs| :: recs[r].key)| == |recs|
+    |                                                       ^^
+
+dfy/pr1_rubygraph_seams.dfy(348,2): Error: assertion might not hold
+    |
+348 |   assert w1 == 2;                  // a unchanged (skip), b+c inserted
+    |   ^^^^^^
+
+
+Dafny program verifier finished with 10 verified, 5 errors
+

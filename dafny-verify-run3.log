@@ -1,0 +1,263 @@
+== dfy/pc0_register_chain.dfy
+dfy/pc0_register_chain.dfy(62,0): Error: a postcondition could not be proved on this return path
+   |
+62 | {
+   | ^
+
+dfy/pc0_register_chain.dfy(61,15): Related location: this is the postcondition that could not be proved
+   |
+61 |   ensures Valid(xs[..n])
+   |                ^
+
+dfy/pc0_register_chain.dfy(53,2): Related location: this proposition could not be proved
+   |
+53 |   forall i | 0 <= i < |xs| ::
+   |   ^^^^^^
+
+dfy/pc0_register_chain.dfy(67,4): Error: assertion might not hold
+   |
+67 |     assert xs[k].prev == (if k == 0 then GENESIS else H(xs[k-1]));
+   |     ^^^^^^
+
+dfy/pc0_register_chain.dfy(92,14): Error: this invariant could not be proved to be maintained by the loop
+ Related message: loop invariant violation
+   |
+92 |     invariant forall k | 0 <= k < i ::
+   |               ^^^^^^
+
+dfy/pc0_register_chain.dfy(103,10): Error: assertion might not hold
+    |
+103 |           assert xs[i].prev == (if i == 0 then GENESIS else H(xs[i-1]));
+    |           ^^^^^^
+
+dfy/pc0_register_chain.dfy(116,2): Error: assertion might not hold
+    |
+116 |   assert forall k | 0 <= k < |xs| ::
+    |   ^^^^^^
+
+dfy/pc0_register_chain.dfy(118,14): Error: assertion might not hold
+    |
+118 |   assert Valid(xs);
+    |               ^
+
+dfy/pc0_register_chain.dfy(53,2): Related location: this proposition could not be proved
+   |
+53 |   forall i | 0 <= i < |xs| ::
+   |   ^^^^^^
+
+dfy/pc0_register_chain.dfy(131,0): Error: a postcondition could not be proved on this return path
+    |
+131 | {
+    | ^
+
+dfy/pc0_register_chain.dfy(130,15): Related location: this is the postcondition that could not be proved
+    |
+130 |   ensures Valid(xs + [e])
+    |                ^
+
+dfy/pc0_register_chain.dfy(53,2): Related location: this proposition could not be proved
+   |
+53 |   forall i | 0 <= i < |xs| ::
+   |   ^^^^^^
+
+dfy/pc0_register_chain.dfy(143,8): Error: assertion might not hold
+    |
+143 |         assert (xs + [e])[0].prev == GENESIS;
+    |         ^^^^^^
+
+dfy/pc0_register_chain.dfy(228,14): Error: a precondition for this call could not be proved
+    |
+228 |   ShaInjective(Canonical(forged), Canonical(e1));
+    |               ^
+
+dfy/pc0_register_chain.dfy(38,18): Related location: this is the precondition that could not be proved
+   |
+38 |   requires SHA(s) == SHA(t)
+   |                   ^^
+
+dfy/pc0_register_chain.dfy(229,2): Error: assertion might not hold
+    |
+229 |   assert H(forged) != H(e1);
+    |   ^^^^^^
+
+
+Dafny program verifier finished with 6 verified, 10 errors
+
+== dfy/pf1_buf_to_n.dfy
+dfy/pf1_buf_to_n.dfy(58,12): Error: a call to a ghost predicate is allowed only in specification contexts (consider declaring the predicate without the 'ghost' keyword)
+   |
+58 |   if IsDigit(buf[0]) then 0
+   |             ^
+
+dfy/pf1_buf_to_n.dfy(71,27): Error: a call to a ghost predicate is allowed only in specification contexts (consider declaring the predicate without the 'ghost' keyword)
+   |
+71 |   if d == |buf| || !IsDigit(buf[d]) then d else RunEnd(buf, d + 1)
+   |                            ^
+
+dfy/pf1_buf_to_n.dfy(141,6): Error: assignment to non-ghost variable is not allowed in this context, because the statement is in a ghost context; e.g., it may be guarded by a specification-only expression
+    |
+141 |     i := i + 1;
+    |       ^^
+
+dfy/pf1_buf_to_n.dfy(160,6): Error: assignment to non-ghost variable is not allowed in this context, because the statement is in a ghost context; e.g., it may be guarded by a specification-only expression
+    |
+160 |     n := n * 10 + DigitVal(buf[i]);
+    |       ^^
+
+dfy/pf1_buf_to_n.dfy(161,6): Error: assignment to non-ghost variable is not allowed in this context, because the statement is in a ghost context; e.g., it may be guarded by a specification-only expression
+    |
+161 |     i := i + 1;
+    |       ^^
+
+5 resolution/type errors detected in pf1_buf_to_n.dfy
+
+== dfy/pf2_xml_recognizer.dfy
+dfy/pf2_xml_recognizer.dfy(56,39): Error: a ghost const field is allowed only in specification contexts
+   |
+56 | function IsDelim(c: char): bool { c in DELIMS }
+   |                                        ^^^^^^
+
+1 resolution/type errors detected in pf2_xml_recognizer.dfy
+
+== dfy/pf3_counted_dedupe.dfy
+dfy/pf3_counted_dedupe.dfy(39,0): Error: a postcondition could not be proved on this return path
+   |
+39 | {
+   | ^
+
+dfy/pf3_counted_dedupe.dfy(35,14): Related location: this is the postcondition that could not be proved
+   |
+35 |   ensures adj == |set v | v in qs|
+   |               ^^
+
+dfy/pf3_counted_dedupe.dfy(78,0): Error: a postcondition could not be proved on this return path
+   |
+78 | {
+   | ^
+
+dfy/pf3_counted_dedupe.dfy(77,21): Related location: this is the postcondition that could not be proved
+   |
+77 |     occ > 0 ==> (occ <= |qs| && occ >= 1 && distinct >= 1)
+   |                      ^^
+
+dfy/pf3_counted_dedupe.dfy(81,2): Error: assertion might not hold
+   |
+81 |   assert a == |set s | s in qs|;
+   |   ^^^^^^
+
+dfy/pf3_counted_dedupe.dfy(94,12): Error: assertion might not hold
+   |
+94 |   assert a1 == 2 && d1 == 1;
+   |             ^^
+
+dfy/pf3_counted_dedupe.dfy(94,23): Error: assertion might not hold
+   |
+94 |   assert a1 == 2 && d1 == 1;
+   |                        ^^
+
+dfy/pf3_counted_dedupe.dfy(98,12): Error: assertion might not hold
+   |
+98 |   assert a2 == 1 && d2 == 3;
+   |             ^^
+
+dfy/pf3_counted_dedupe.dfy(98,23): Error: assertion might not hold
+   |
+98 |   assert a2 == 1 && d2 == 3;
+   |                        ^^
+
+dfy/pf3_counted_dedupe.dfy(101,14): Error: assertion might not hold
+    |
+101 |   assert DupAt(["A", "B", "A"], 2);
+    |               ^
+
+dfy/pf3_counted_dedupe.dfy(22,2): Related location: this proposition could not be proved
+   |
+22 |   exists j | 0 <= j < ix :: qs[j] == qs[ix]
+   |   ^^^^^^
+
+
+Dafny program verifier finished with 2 verified, 8 errors
+
+== dfy/pl1_serving_contracts.dfy
+
+Dafny program verifier finished with 4 verified, 0 errors
+
+== dfy/pm1_census_semantics.dfy
+dfy/pm1_census_semantics.dfy(85,6): Error: type of right argument to * (set<Ent>) must agree with the result type (seq<char>)
+   |
+85 |       * set e | e in ents && InScope(e) && e.kind == kind2 == {};
+   |       ^
+
+dfy/pm1_census_semantics.dfy(84,9): Error: condition is expected to be of type bool, but is set<Ent>
+   |
+84 |   assert set e | e in ents && InScope(e) && e.kind == kind1
+   |          ^^^
+
+dfy/pm1_census_semantics.dfy(85,59): Error: arguments must have comparable types (got string and set<?>)
+   |
+85 |       * set e | e in ents && InScope(e) && e.kind == kind2 == {};
+   |                                                            ^^
+
+dfy/pm1_census_semantics.dfy(85,6): Error: type of * must be of a numeric type, bitvector type, or a set-like type (instead got seq<char>)
+   |
+85 |       * set e | e in ents && InScope(e) && e.kind == kind2 == {};
+   |       ^
+
+dfy/pm1_census_semantics.dfy(87,6): Error: arguments to <= must have a common supertype (got string and set<Ent>)
+   |
+87 |       <= set e | e in ents && InScope(e);
+   |       ^^
+
+dfy/pm1_census_semantics.dfy(86,9): Error: condition is expected to be of type bool, but is set<Ent>
+   |
+86 |   assert set e | e in ents && InScope(e) && e.kind == kind1
+   |          ^^^
+
+dfy/pm1_census_semantics.dfy(89,6): Error: arguments to <= must have a common supertype (got string and set<Ent>)
+   |
+89 |       <= set e | e in ents && InScope(e);
+   |       ^^
+
+dfy/pm1_census_semantics.dfy(88,9): Error: condition is expected to be of type bool, but is set<Ent>
+   |
+88 |   assert set e | e in ents && InScope(e) && e.kind == kind2
+   |          ^^^
+
+8 resolution/type errors detected in pm1_census_semantics.dfy
+
+== dfy/pp1_traversal_fixpoint.dfy
+dfy/pp1_traversal_fixpoint.dfy(35,2): Error: the result of a set comprehension must be finite, but Dafny's heuristics can't figure out how to produce a bounded set of values for 'w'
+   |
+35 |   set w | exists v :: v in frontier && w in Neighbors(v, adj, n)
+   |   ^^^
+
+1 resolution/type errors detected in pp1_traversal_fixpoint.dfy
+
+== dfy/pr1_rubygraph_seams.dfy
+dfy/pr1_rubygraph_seams.dfy(133,14): Warning: unusual indentation in body of forall (which ends at line 134, column 41); do you perhaps need parentheses?
+    |
+133 |     invariant forall r | 0 <= r < i :: recs[r].key in store'
+    |               ^^^^^^
+
+dfy/pr1_rubygraph_seams.dfy(161,9): Error: condition is expected to be of type bool, but is set<int>
+    |
+161 |   assert set r | 0 <= r < |recs| && recs[r].key !in s1
+    |          ^^^
+
+dfy/pr1_rubygraph_seams.dfy(162,38): Error: arguments must have comparable types (got string and set<?>)
+    |
+162 |     && s1[recs[r].key] != recs[r].val == {};
+    |                                       ^^
+
+dfy/pr1_rubygraph_seams.dfy(163,9): Error: condition is expected to be of type bool, but is set<int>
+    |
+163 |   assert set r | 0 <= r < |recs| && recs[r].key in s1
+    |          ^^^
+
+dfy/pr1_rubygraph_seams.dfy(164,38): Error: arguments must have comparable types (got string and set<?>)
+    |
+164 |     && s1[recs[r].key] != recs[r].val == {};
+    |                                       ^^
+
+4 resolution/type errors detected in pr1_rubygraph_seams.dfy
+

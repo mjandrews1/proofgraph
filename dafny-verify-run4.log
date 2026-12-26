@@ -1,0 +1,389 @@
+== dfy/pc0_register_chain.dfy
+
+Dafny program verifier finished with 10 verified, 0 errors
+
+== dfy/pf1_buf_to_n.dfy
+dfy/pf1_buf_to_n.dfy(52,50): Error: index out of range
+   |
+52 |   requires exists k | 0 <= k <= 255 :: IsDigit(buf[k])
+   |                                                   ^
+
+dfy/pf1_buf_to_n.dfy(53,21): Error: index out of range
+   |
+53 |   ensures IsDigit(buf[FirstDigit(buf)])
+   |                      ^
+
+dfy/pf1_buf_to_n.dfy(71,41): Error: a postcondition could not be proved on this return path
+   |
+71 |   if d == |buf| || !IsDigit(buf[d]) then d else RunEnd(buf, d + 1)
+   |                                          ^
+
+dfy/pf1_buf_to_n.dfy(68,30): Related location: this is the postcondition that could not be proved
+   |
+68 |   ensures d <= RunEnd(buf, d) <= |buf| - 1
+   |                               ^^
+
+dfy/pf1_buf_to_n.dfy(129,13): Error: function precondition could not be proved
+    |
+129 |     n == ValR(buf, FirstDigit(buf), RunEnd(buf, FirstDigit(buf)))
+    |              ^
+
+dfy/pf1_buf_to_n.dfy(78,11): Related location: this proposition could not be proved
+   |
+78 |   requires forall k | d <= k < e :: IsDigit(buf[k])
+   |            ^^^^^^
+
+dfy/pf1_buf_to_n.dfy(181,21): Error: a precondition for this call could not be proved
+    |
+181 |   var n, ok := BufToN(buf);
+    |                      ^
+
+dfy/pf1_buf_to_n.dfy(123,17): Related location: this is the precondition that could not be proved
+    |
+123 |   requires |buf| >= 256          // the CBUF-size contract, see header
+    |                  ^^
+
+dfy/pf1_buf_to_n.dfy(181,21): Error: a precondition for this call could not be proved
+    |
+181 |   var n, ok := BufToN(buf);
+    |                      ^
+
+dfy/pf1_buf_to_n.dfy(124,24): Related location: this is the precondition that could not be proved
+    |
+124 |   requires |buf| > 0 && !IsDigit(buf[|buf| - 1])  // termination contract
+    |                         ^
+
+dfy/pf1_buf_to_n.dfy(182,9): Error: assertion might not hold
+    |
+182 |   assert ok && n == 123;
+    |          ^^
+
+dfy/pf1_buf_to_n.dfy(182,17): Error: assertion might not hold
+    |
+182 |   assert ok && n == 123;
+    |                  ^^
+
+dfy/pf1_buf_to_n.dfy(186,23): Error: a precondition for this call could not be proved
+    |
+186 |   var n2, ok2 := BufToN(buf2);
+    |                        ^
+
+dfy/pf1_buf_to_n.dfy(123,17): Related location: this is the precondition that could not be proved
+    |
+123 |   requires |buf| >= 256          // the CBUF-size contract, see header
+    |                  ^^
+
+
+Dafny program verifier finished with 9 verified, 9 errors
+
+== dfy/pf2_xml_recognizer.dfy
+dfy/pf2_xml_recognizer.dfy(68,26): Error: function precondition could not be proved
+   |
+68 |                  FindDelim(line, if closing then pos + 1 else pos)]
+   |                           ^
+
+dfy/pf2_xml_recognizer.dfy(107,11): Related location: this proposition could not be proved
+    |
+107 |   requires exists k | start <= k < |line| :: IsDelim(line[k])
+    |            ^^^^^^
+
+dfy/pf2_xml_recognizer.dfy(128,0): Error: a postcondition could not be proved on this return path
+    |
+128 | {
+    | ^
+
+dfy/pf2_xml_recognizer.dfy(126,24): Related location: this is the postcondition that could not be proved
+    |
+126 |   ensures ok ==> endPos <= |line|
+    |                         ^^
+
+dfy/pf2_xml_recognizer.dfy(128,0): Error: a postcondition could not be proved on this return path
+    |
+128 | {
+    | ^
+
+dfy/pf2_xml_recognizer.dfy(127,17): Related location: this is the postcondition that could not be proved
+    |
+127 |   ensures ok ==> forall k | endPos <= k < |line| :: line[k] != '<'
+    |                  ^^^^^^
+
+dfy/pf2_xml_recognizer.dfy(135,2): Error: decreases expression might not decrease
+    |
+135 |   while !done
+    |   ^^^^^
+
+dfy/pf2_xml_recognizer.dfy(182,29): Error: index out of range
+    |
+182 |   requires amp < semi && line[semi] == ';'
+    |                              ^
+
+dfy/pf2_xml_recognizer.dfy(188,0): Error: a postcondition could not be proved on this return path
+    |
+188 | {
+    | ^
+
+dfy/pf2_xml_recognizer.dfy(187,27): Related location: this is the postcondition that could not be proved
+    |
+187 |       (line[amp..semi + 1] == "&" + nm + ";")
+    |                            ^^
+
+dfy/pf2_xml_recognizer.dfy(246,0): Error: a postcondition could not be proved on this return path
+    |
+246 | {
+    | ^
+
+dfy/pf2_xml_recognizer.dfy(244,11): Related location: this is the postcondition that could not be proved
+    |
+244 |     depth' == depth + (if closing then -1 else 1)
+    |            ^^
+
+dfy/pf2_xml_recognizer.dfy(265,2): Error: assertion might not hold
+    |
+265 |   assert ok;
+    |   ^^^^^^
+
+dfy/pf2_xml_recognizer.dfy(266,2): Error: assertion might not hold
+    |
+266 |   assert |tags| == 4;   // open Record, open UI, close UI, close Record
+    |   ^^^^^^
+
+dfy/pf2_xml_recognizer.dfy(267,42): Error: assertion might not hold
+    |
+267 |   assert tags[0] == "DescriptorRecord" && !closings[0];
+    |                                           ^
+
+dfy/pf2_xml_recognizer.dfy(268,38): Error: assertion might not hold
+    |
+268 |   assert tags[1] == "DescriptorUI" && !closings[1];
+    |                                       ^
+
+dfy/pf2_xml_recognizer.dfy(269,46): Error: assertion might not hold
+    |
+269 |   assert tags[2] == "DescriptorUI" && closings[2];
+    |                                               ^
+
+
+Dafny program verifier finished with 7 verified, 12 errors
+
+== dfy/pf3_counted_dedupe.dfy
+dfy/pf3_counted_dedupe.dfy(85,51): Error: invalid QuantifierExpression
+   |
+85 |   assert forall x | x in set s | s in qs :: x in qs;
+   |                                                    ^
+
+dfy/pf3_counted_dedupe.dfy(88,10): Error: this symbol not expected in VarDeclStatement
+   |
+88 |     var j | 0 <= j < |qs| && qs[j] == v;
+   |           ^
+
+2 parse errors detected in pf3_counted_dedupe.dfy
+
+== dfy/pl1_serving_contracts.dfy
+
+Dafny program verifier finished with 4 verified, 0 errors
+
+== dfy/pm1_census_semantics.dfy
+dfy/pm1_census_semantics.dfy(60,31): Error: a call to a ghost predicate is allowed only in specification contexts (consider declaring the predicate without the 'ghost' keyword)
+   |
+60 |   |set e | e in ents && InScope(e) && e.kind == kind |
+   |                                ^
+
+1 resolution/type errors detected in pm1_census_semantics.dfy
+
+== dfy/pp1_traversal_fixpoint.dfy
+dfy/pp1_traversal_fixpoint.dfy(37,2): Warning: Could not find a trigger for this quantifier. Without a trigger, the quantifier may cause brittle verification. To silence this warning, add an explicit trigger using the {:trigger} attribute. For more information, see the section on quantifier instantiation rules in the reference manual.
+   |
+37 |   set w | 0 <= w < n && exists v :: v in frontier && w in Neighbors(v, adj, n)
+   |   ^^^
+
+dfy/pp1_traversal_fixpoint.dfy(72,24): Warning: Could not find a trigger for this quantifier. Without a trigger, the quantifier may cause brittle verification. To silence this warning, add an explicit trigger using the {:trigger} attribute. For more information, see the section on quantifier instantiation rules in the reference manual.
+   |
+72 |     assert a + grown <= set v | 0 <= v < n;
+   |                         ^^^^^^^^^^^^^^^^^^
+
+dfy/pp1_traversal_fixpoint.dfy(103,25): Warning: Could not find a trigger for this quantifier. Without a trigger, the quantifier may cause brittle verification. To silence this warning, add an explicit trigger using the {:trigger} attribute. For more information, see the section on quantifier instantiation rules in the reference manual.
+    |
+103 |     invariant visited <= set v | 0 <= v < n
+    |                          ^^^^^^^^^^^^^^^^^^
+
+dfy/pp1_traversal_fixpoint.dfy(23,30): Error: element might not be in domain
+   |
+23 |   requires forall w | w in adj[v] :: 0 <= w < n
+   |                               ^
+
+dfy/pp1_traversal_fixpoint.dfy(25,5): Error: element might not be in domain
+   |
+25 |   adj[v]
+   |      ^
+
+dfy/pp1_traversal_fixpoint.dfy(33,55): Error: element might not be in domain
+   |
+33 |   requires forall v | 0 <= v < n :: forall w | w in adj[v] :: 0 <= w < n
+   |                                                        ^
+
+dfy/pp1_traversal_fixpoint.dfy(45,55): Error: element might not be in domain
+   |
+45 |   requires forall v | 0 <= v < n :: forall w | w in adj[v] :: 0 <= w < n
+   |                                                        ^
+
+dfy/pp1_traversal_fixpoint.dfy(59,55): Error: element might not be in domain
+   |
+59 |   requires forall v | 0 <= v < n :: forall w | w in adj[v] :: 0 <= w < n
+   |                                                        ^
+
+dfy/pp1_traversal_fixpoint.dfy(61,19): Error: function precondition could not be proved
+   |
+61 |     var b := CteFix(root, a, n, adj, n);
+   |                    ^
+
+dfy/pp1_traversal_fixpoint.dfy(44,11): Related location: this proposition could not be proved
+   |
+44 |   requires forall v | v in frontier :: 0 <= v < n
+   |            ^^^^^^
+
+dfy/pp1_traversal_fixpoint.dfy(68,19): Error: function precondition could not be proved
+   |
+68 |   var grown := Step(a, adj, n);
+   |                    ^
+
+dfy/pp1_traversal_fixpoint.dfy(32,11): Related location: this proposition could not be proved
+   |
+32 |   requires forall v | v in frontier :: 0 <= v < n
+   |            ^^^^^^
+
+dfy/pp1_traversal_fixpoint.dfy(76,18): Error: possible violation of postcondition of forall statement
+   |
+76 |         ensures w in a
+   |                   ^^
+
+dfy/pp1_traversal_fixpoint.dfy(96,55): Error: element might not be in domain
+   |
+96 |   requires forall v | 0 <= v < n :: forall w | w in adj[v] :: 0 <= w < n
+   |                                                        ^
+
+dfy/pp1_traversal_fixpoint.dfy(99,0): Error: a postcondition could not be proved on this return path
+   |
+99 | {
+   | ^
+
+dfy/pp1_traversal_fixpoint.dfy(97,42): Related location: this is the postcondition that could not be proved
+   |
+97 |   ensures CteFix(root, {root}, n, adj, n) <= visited
+   |                                           ^^
+
+dfy/pp1_traversal_fixpoint.dfy(99,0): Error: a postcondition could not be proved on this return path
+   |
+99 | {
+   | ^
+
+dfy/pp1_traversal_fixpoint.dfy(98,18): Related location: this is the postcondition that could not be proved
+   |
+98 |   ensures visited <= CteFix(root, {root}, 2 * n, adj, n)
+   |                   ^^
+
+dfy/pp1_traversal_fixpoint.dfy(105,16): Error: decreases expression must be bounded below by 0 at end of loop iteration
+    |
+105 |     decreases n - |visited|
+    |                 ^
+
+dfy/pp1_traversal_fixpoint.dfy(116,4): Error: assertion might not hold
+    |
+116 |     assert |visited| <= n;
+    |     ^^^^^^
+
+dfy/pp1_traversal_fixpoint.dfy(121,16): Error: possible violation of postcondition of forall statement
+    |
+121 |       ensures w in visited
+    |                 ^^
+
+dfy/pp1_traversal_fixpoint.dfy(139,2): Error: assertion might not hold
+    |
+139 |   assert visited == {0, 1, 2, 3};   // cycle 0-1-2 terminates; 4 unreachable
+    |   ^^^^^^
+
+dfy/pp1_traversal_fixpoint.dfy(142,2): Error: assertion might not hold
+    |
+142 |   assert lone == {4};               // honest-empty walk, same semantics
+    |   ^^^^^^
+
+
+Dafny program verifier finished with 0 verified, 16 errors
+
+== dfy/pr1_rubygraph_seams.dfy
+dfy/pr1_rubygraph_seams.dfy(73,12): Error: assignment to non-ghost variable is not allowed in this context, because the statement is in a ghost context; e.g., it may be guarded by a specification-only expression
+   |
+73 |     buckets := [];
+   |             ^^
+
+dfy/pr1_rubygraph_seams.dfy(74,7): Error: assignment to non-ghost variable is not allowed in this context, because the statement is in a ghost context; e.g., it may be guarded by a specification-only expression
+   |
+74 |     ok := true;
+   |        ^^
+
+dfy/pr1_rubygraph_seams.dfy(82,4): Error: return statement is not allowed in this context (because it is guarded by a specification-only expression)
+   |
+82 |     return;
+   |     ^^^^^^^
+
+dfy/pr1_rubygraph_seams.dfy(86,33): Error: only ghost methods can be called from this context
+   |
+86 |     var left, lok := SplitBuckets(lo, mid);
+   |                                  ^
+
+dfy/pr1_rubygraph_seams.dfy(87,34): Error: only ghost methods can be called from this context
+   |
+87 |     var right, rok := SplitBuckets(mid + 1, hi);
+   |                                   ^
+
+dfy/pr1_rubygraph_seams.dfy(88,25): Error: assignment to non-ghost variable is not allowed in this context, because the statement is in a ghost context; e.g., it may be guarded by a specification-only expression
+   |
+88 |     if !lok || !rok { ok := false; buckets := []; return; }
+   |                          ^^
+
+dfy/pr1_rubygraph_seams.dfy(88,43): Error: assignment to non-ghost variable is not allowed in this context, because the statement is in a ghost context; e.g., it may be guarded by a specification-only expression
+   |
+88 |     if !lok || !rok { ok := false; buckets := []; return; }
+   |                                            ^^
+
+dfy/pr1_rubygraph_seams.dfy(88,50): Error: return statement is not allowed in this context (because it is guarded by a specification-only expression)
+   |
+88 |     if !lok || !rok { ok := false; buckets := []; return; }
+   |                                                   ^^^^^^^
+
+dfy/pr1_rubygraph_seams.dfy(89,12): Error: assignment to non-ghost variable is not allowed in this context, because the statement is in a ghost context; e.g., it may be guarded by a specification-only expression
+   |
+89 |     buckets := left + right;
+   |             ^^
+
+dfy/pr1_rubygraph_seams.dfy(90,7): Error: assignment to non-ghost variable is not allowed in this context, because the statement is in a ghost context; e.g., it may be guarded by a specification-only expression
+   |
+90 |     ok := true;
+   |        ^^
+
+dfy/pr1_rubygraph_seams.dfy(91,4): Error: return statement is not allowed in this context (because it is guarded by a specification-only expression)
+   |
+91 |     return;
+   |     ^^^^^^^
+
+dfy/pr1_rubygraph_seams.dfy(96,12): Error: assignment to non-ghost variable is not allowed in this context, because the statement is in a ghost context; e.g., it may be guarded by a specification-only expression
+   |
+96 |     buckets := [];
+   |             ^^
+
+dfy/pr1_rubygraph_seams.dfy(97,7): Error: assignment to non-ghost variable is not allowed in this context, because the statement is in a ghost context; e.g., it may be guarded by a specification-only expression
+   |
+97 |     ok := false;
+   |        ^^
+
+dfy/pr1_rubygraph_seams.dfy(98,4): Error: return statement is not allowed in this context (because it is guarded by a specification-only expression)
+   |
+98 |     return;
+   |     ^^^^^^^
+
+dfy/pr1_rubygraph_seams.dfy(100,29): Error: ghost variables such as n are allowed only in specification contexts. n was inferred to be ghost based on its declaration or initialization.
+    |
+100 |   buckets := [Bucket(lo, hi, n)];
+    |                              ^
+
+15 resolution/type errors detected in pr1_rubygraph_seams.dfy
+

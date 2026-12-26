@@ -1,0 +1,40 @@
+== dfy/pc0_register_chain.dfy
+
+Dafny program verifier finished with 10 verified, 0 errors
+
+== dfy/pf1_buf_to_n.dfy
+
+Dafny program verifier finished with 19 verified, 0 errors
+
+== dfy/pf2_xml_recognizer.dfy
+
+Dafny program verifier finished with 12 verified, 0 errors
+
+== dfy/pf3_counted_dedupe.dfy
+
+Dafny program verifier finished with 5 verified, 0 errors
+
+== dfy/pl1_serving_contracts.dfy
+
+Dafny program verifier finished with 4 verified, 0 errors
+
+== dfy/pm1_census_semantics.dfy
+
+Dafny program verifier finished with 6 verified, 0 errors
+
+== dfy/pp1_traversal_fixpoint.dfy
+dfy/pp1_traversal_fixpoint.dfy(66,35): Error: a call to a ghost predicate is allowed only in specification contexts (consider declaring the predicate without the 'ghost' keyword)
+   |
+66 |   set w | 0 <= w < n && NeighborsIn(w, frontier, adj, n)
+   |                                    ^
+
+1 resolution/type errors detected in pp1_traversal_fixpoint.dfy
+
+== dfy/pr1_rubygraph_seams.dfy
+dfy/pr1_rubygraph_seams.dfy(57,2): Error: the result of a set comprehension must be finite, but Dafny's heuristics can't figure out how to produce a bounded set of values for 'y'
+   |
+57 | { set y | InRange(y, lo, hi) }
+   |   ^^^
+
+1 resolution/type errors detected in pr1_rubygraph_seams.dfy
+

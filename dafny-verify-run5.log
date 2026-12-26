@@ -1,0 +1,304 @@
+== dfy/pf1_buf_to_n.dfy
+dfy/pf1_buf_to_n.dfy(121,26): Error: function precondition could not be proved
+    |
+121 |   ensures ok ==> n == ValR(buf, d, RunEnd(buf, d))
+    |                           ^
+
+dfy/pf1_buf_to_n.dfy(68,11): Related location: this proposition could not be proved
+   |
+68 |   requires forall k | d <= k < e :: IsDigit(buf[k])
+   |            ^^^^^^
+
+dfy/pf1_buf_to_n.dfy(180,19): Error: index out of range
+    |
+180 |   ensures Rep(c, n)[n - 1] == c
+    |                    ^
+
+dfy/pf1_buf_to_n.dfy(187,44): Error: index out of range
+    |
+187 |   ensures forall k | 0 <= k < n :: Rep(c, n)[k] == c
+    |                                             ^
+
+dfy/pf1_buf_to_n.dfy(194,23): Error: index out of range
+    |
+194 |       ensures Rep(c, n)[k] == c
+    |                        ^
+
+dfy/pf1_buf_to_n.dfy(196,33): Error: index out of range
+    |
+196 |       if k > 0 { assert Rep(c, n)[k] == Rep(c, n - 1)[k - 1]; }
+    |                                  ^
+
+dfy/pf1_buf_to_n.dfy(196,53): Error: index out of range
+    |
+196 |       if k > 0 { assert Rep(c, n)[k] == Rep(c, n - 1)[k - 1]; }
+    |                                                      ^
+
+dfy/pf1_buf_to_n.dfy(210,9): Error: assertion might not hold
+    |
+210 |   assert ok && n == 123 && d == 2;
+    |          ^^
+
+dfy/pf1_buf_to_n.dfy(210,17): Error: assertion might not hold
+    |
+210 |   assert ok && n == 123 && d == 2;
+    |                  ^^
+
+dfy/pf1_buf_to_n.dfy(210,29): Error: assertion might not hold
+    |
+210 |   assert ok && n == 123 && d == 2;
+    |                              ^^
+
+dfy/pf1_buf_to_n.dfy(219,9): Error: assertion might not hold
+    |
+219 |   assert ok2 && n2 == 7 && d2 == 0;
+    |          ^^^
+
+dfy/pf1_buf_to_n.dfy(219,19): Error: assertion might not hold
+    |
+219 |   assert ok2 && n2 == 7 && d2 == 0;
+    |                    ^^
+
+
+Dafny program verifier finished with 14 verified, 11 errors
+
+== dfy/pf2_xml_recognizer.dfy
+dfy/pf2_xml_recognizer.dfy(73,0): Error: a postcondition could not be proved on this return path
+   |
+73 | {
+   | ^
+
+dfy/pf2_xml_recognizer.dfy(68,7): Related location: this is the postcondition that could not be proved
+   |
+68 |     && !IsDelim(line[pos + |name|])
+   |        ^
+
+dfy/pf2_xml_recognizer.dfy(73,0): Error: a postcondition could not be proved on this return path
+   |
+73 | {
+   | ^
+
+dfy/pf2_xml_recognizer.dfy(71,7): Related location: this is the postcondition that could not be proved
+   |
+71 |     && !IsDelim(line[pos + 1 + |name|])
+   |        ^
+
+dfy/pf2_xml_recognizer.dfy(179,2): Error: assertion might not hold
+    |
+179 |   assert line[amp..semi + 1] == [line[amp]] + line[amp + 1..semi];
+    |   ^^^^^^
+
+dfy/pf2_xml_recognizer.dfy(260,2): Error: assertion might not hold
+    |
+260 |   assert ok;
+    |   ^^^^^^
+
+dfy/pf2_xml_recognizer.dfy(267,2): Error: assertion might not hold
+    |
+267 |   assert !ok1;
+    |   ^^^^^^
+
+dfy/pf2_xml_recognizer.dfy(271,9): Error: assertion might not hold
+    |
+271 |   assert eok && dc == '&' && np == 5;
+    |          ^^^
+
+dfy/pf2_xml_recognizer.dfy(271,19): Error: assertion might not hold
+    |
+271 |   assert eok && dc == '&' && np == 5;
+    |                    ^^
+
+dfy/pf2_xml_recognizer.dfy(271,32): Error: assertion might not hold
+    |
+271 |   assert eok && dc == '&' && np == 5;
+    |                                 ^^
+
+
+Dafny program verifier finished with 9 verified, 8 errors
+
+== dfy/pf3_counted_dedupe.dfy
+dfy/pf3_counted_dedupe.dfy(89,49): Error: doublecolon expected
+   |
+89 |     assert exists j | 0 <= j < |qs| && qs[j] == v;
+   |                                                  ^
+
+1 parse errors detected in pf3_counted_dedupe.dfy
+
+== dfy/pm1_census_semantics.dfy
+dfy/pm1_census_semantics.dfy(73,0): Error: a postcondition could not be proved on this return path
+   |
+73 | {
+   | ^
+
+dfy/pm1_census_semantics.dfy(72,10): Related location: this is the postcondition that could not be proved
+   |
+72 |   ensures forall kind :: Census(ents - {stub}, kind) == Census(ents, kind)
+   |           ^^^^^^
+
+dfy/pm1_census_semantics.dfy(85,0): Error: a postcondition could not be proved on this return path
+   |
+85 | {
+   | ^
+
+dfy/pm1_census_semantics.dfy(84,4): Related location: this is the postcondition that could not be proved
+   |
+84 |     <= |set e | e in ents && InScope(e)|
+   |     ^^
+
+dfy/pm1_census_semantics.dfy(106,0): Error: a postcondition could not be proved on this return path
+    |
+106 | {
+    | ^
+
+dfy/pm1_census_semantics.dfy(104,4): Related location: this is the postcondition that could not be proved
+    |
+104 |     var family := set e | e in ents && InFamily(e.key) && e.kind == kind;
+    |     ^^^
+
+dfy/pm1_census_semantics.dfy(132,2): Error: assertion might not hold
+    |
+132 |   assert Census(corpus, "work") == 2;     // the two pubmed works only
+    |   ^^^^^^
+
+dfy/pm1_census_semantics.dfy(133,2): Error: assertion might not hold
+    |
+133 |   assert Census(corpus, "author") == 1;
+    |   ^^^^^^
+
+dfy/pm1_census_semantics.dfy(134,15): Error: a precondition for this call could not be proved
+    |
+134 |   StubsExcluded(corpus, Ent("PMID_9", "coci_walk", "work"));
+    |                ^
+
+dfy/pm1_census_semantics.dfy(71,16): Related location: this is the precondition that could not be proved
+   |
+71 |   requires stub in ents
+   |                 ^^
+
+
+Dafny program verifier finished with 2 verified, 6 errors
+
+== dfy/pp1_traversal_fixpoint.dfy
+dfy/pp1_traversal_fixpoint.dfy(27,5): Warning: unusual indentation in body of forall (which ends at line 28, column 66); do you perhaps need parentheses?
+   |
+27 |   && forall v | 0 <= v < n :: v in adj
+   |      ^^^^^^
+
+dfy/pp1_traversal_fixpoint.dfy(45,2): Warning: Could not find a trigger for this quantifier. Without a trigger, the quantifier may cause brittle verification. To silence this warning, add an explicit trigger using the {:trigger} attribute. For more information, see the section on quantifier instantiation rules in the reference manual.
+   |
+45 |   set w | 0 <= w < n && exists v :: v in frontier && w in Neighbors(v, adj, n)
+   |   ^^^
+
+dfy/pp1_traversal_fixpoint.dfy(28,49): Error: element might not be in domain
+   |
+28 |   && forall v | 0 <= v < n :: forall w | w in adj[v] :: 0 <= w < n
+   |                                                  ^
+
+dfy/pp1_traversal_fixpoint.dfy(110,2): Error: assertion might not hold
+    |
+110 |   assert Step({0}, adj, 5) == {1};
+    |   ^^^^^^
+
+dfy/pp1_traversal_fixpoint.dfy(111,2): Error: assertion might not hold
+    |
+111 |   assert Step({1}, adj, 5) == {2};
+    |   ^^^^^^
+
+dfy/pp1_traversal_fixpoint.dfy(112,2): Error: assertion might not hold
+    |
+112 |   assert Step({0, 1, 2}, adj, 5) == {0, 1, 2, 3};   // closed already
+    |   ^^^^^^
+
+dfy/pp1_traversal_fixpoint.dfy(115,32): Error: assertion might not hold
+    |
+115 |   assert CteFix({0}, 2, adj, 5) == {0, 1, 2};
+    |                                 ^^
+
+dfy/pp1_traversal_fixpoint.dfy(117,16): Error: a precondition for this call could not be proved
+    |
+117 |   StableFixpoint({0, 1, 2, 3}, 5, adj, 5);         // closed == fixpoint
+    |                 ^
+
+dfy/pp1_traversal_fixpoint.dfy(83,34): Related location: this is the precondition that could not be proved
+   |
+83 |   requires Step(frontier, adj, n) <= frontier
+   |                                   ^^
+
+
+Dafny program verifier finished with 7 verified, 6 errors
+
+== dfy/pr1_rubygraph_seams.dfy
+dfy/pr1_rubygraph_seams.dfy(48,2): Warning: Could not find a trigger for this quantifier. Without a trigger, the quantifier may cause brittle verification. To silence this warning, add an explicit trigger using the {:trigger} attribute. For more information, see the section on quantifier instantiation rules in the reference manual.
+   |
+48 | { set y | lo <= y <= hi }
+   |   ^^^
+
+dfy/pr1_rubygraph_seams.dfy(39,0): Error: a postcondition could not be proved on this return path
+   |
+39 | {
+   | ^
+
+dfy/pr1_rubygraph_seams.dfy(38,19): Related location: this is the postcondition that could not be proved
+   |
+38 |   ensures Count(a) <= Count(b)
+   |                    ^^
+
+dfy/pr1_rubygraph_seams.dfy(90,50): Error: a postcondition could not be proved on this return path
+   |
+90 |     if !lok || !rok { ok := false; buckets := []; return; }
+   |                                                   ^^^^^^^
+
+dfy/pr1_rubygraph_seams.dfy(70,14): Related location: this is the postcondition that could not be proved
+   |
+70 |   ensures !ok <==> lo == hi && Count(YearsRange(lo, hi)) > CAP
+   |               ^^^^
+
+dfy/pr1_rubygraph_seams.dfy(100,4): Error: a postcondition could not be proved on this return path
+    |
+100 |     return;
+    |     ^^^^^^^
+
+dfy/pr1_rubygraph_seams.dfy(66,10): Related location: this is the postcondition that could not be proved
+   |
+66 |   ensures forall y | lo <= y <= hi && Count({y}) > 0 ::
+   |           ^^^^^^
+
+dfy/pr1_rubygraph_seams.dfy(125,14): Error: element might not be in domain
+    |
+125 |       && store[recs[r].key] != recs[r].val|
+    |               ^
+
+dfy/pr1_rubygraph_seams.dfy(129,0): Error: a postcondition could not be proved on this return path
+    |
+129 | {
+    | ^
+
+dfy/pr1_rubygraph_seams.dfy(123,17): Related location: this is the postcondition that could not be proved
+    |
+123 |   ensures writes ==
+    |                  ^^
+
+dfy/pr1_rubygraph_seams.dfy(135,14): Error: this invariant could not be proved to be maintained by the loop
+ Related message: loop invariant violation
+    |
+135 |     invariant forall r | 0 <= r < i ::
+    |               ^^^^^^
+
+dfy/pr1_rubygraph_seams.dfy(171,2): Error: assertion might not hold
+    |
+171 |   assert s2 == s1;
+    |   ^^^^^^
+
+dfy/pr1_rubygraph_seams.dfy(256,2): Error: assertion might not hold
+    |
+256 |   assert w1 == 2;                  // b inserted, a changed
+    |   ^^^^^^
+
+dfy/pr1_rubygraph_seams.dfy(258,23): Error: assertion might not hold
+    |
+258 |   assert w2 == 0 && s2 == s1;      // churn-free, live
+    |                        ^^
+
+
+Dafny program verifier finished with 5 verified, 9 errors
+

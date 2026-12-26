@@ -1,0 +1,227 @@
+== dfy/pc0_register_chain.dfy
+dfy/pc0_register_chain.dfy(27,34): Error: cannot prove termination; try supplying a decreases clause
+   |
+27 |   ensures forall a, b :: Canonical(a) == Canonical(b) ==> a == b
+   |                                   ^
+
+dfy/pc0_register_chain.dfy(27,50): Error: cannot prove termination; try supplying a decreases clause
+   |
+27 |   ensures forall a, b :: Canonical(a) == Canonical(b) ==> a == b
+   |                                                   ^
+
+dfy/pc0_register_chain.dfy(32,28): Error: cannot prove termination; try supplying a decreases clause
+   |
+32 |   ensures forall s, t :: SHA(s) == SHA(t) ==> s == t
+   |                             ^
+
+dfy/pc0_register_chain.dfy(32,38): Error: cannot prove termination; try supplying a decreases clause
+   |
+32 |   ensures forall s, t :: SHA(s) == SHA(t) ==> s == t
+   |                                       ^
+
+dfy/pc0_register_chain.dfy(52,0): Error: a postcondition could not be proved on this return path
+   |
+52 | {
+   | ^
+
+dfy/pc0_register_chain.dfy(51,15): Related location: this is the postcondition that could not be proved
+   |
+51 |   ensures Valid(xs[..n])
+   |                ^
+
+dfy/pc0_register_chain.dfy(43,2): Related location: this proposition could not be proved
+   |
+43 |   forall i | 0 <= i < |xs| ::
+   |   ^^^^^^
+
+dfy/pc0_register_chain.dfy(58,28): Error: possible violation of postcondition of forall statement
+   |
+58 |     ensures xs[..n][k].prev == (if k == 0 then GENESIS else H(xs[..n][k-1]))
+   |                             ^^
+
+dfy/pc0_register_chain.dfy(72,0): Error: a postcondition could not be proved on this return path
+   |
+72 | {
+   | ^
+
+dfy/pc0_register_chain.dfy(70,22): Related location: this is the postcondition that could not be proved
+   |
+70 |   ensures ok ==> Valid(xs) && count == |xs|
+   |                       ^
+
+dfy/pc0_register_chain.dfy(43,2): Related location: this proposition could not be proved
+   |
+43 |   forall i | 0 <= i < |xs| ::
+   |   ^^^^^^
+
+dfy/pc0_register_chain.dfy(79,21): Error: this invariant could not be proved to be maintained by the loop
+ Related message: loop invariant violation
+   |
+79 |     invariant ok ==> forall k | 0 <= k < i ::
+   |                      ^^^^^^
+
+dfy/pc0_register_chain.dfy(89,6): Error: assertion might not hold
+   |
+89 |       assert !Valid(xs);
+   |       ^^^^^^
+
+dfy/pc0_register_chain.dfy(110,0): Error: a postcondition could not be proved on this return path
+    |
+110 | {
+    | ^
+
+dfy/pc0_register_chain.dfy(109,15): Related location: this is the postcondition that could not be proved
+    |
+109 |   ensures Valid(xs + [e])
+    |                ^
+
+dfy/pc0_register_chain.dfy(43,2): Related location: this proposition could not be proved
+   |
+43 |   forall i | 0 <= i < |xs| ::
+   |   ^^^^^^
+
+dfy/pc0_register_chain.dfy(112,31): Error: possible violation of postcondition of forall statement
+    |
+112 |     ensures (xs + [e])[i].prev ==
+    |                                ^^
+
+
+Dafny program verifier finished with 7 verified, 11 errors
+
+== dfy/pf1_buf_to_n.dfy
+dfy/pf1_buf_to_n.dfy(171,17): Error: type of * must be of a numeric type, bitvector type, or a set-like type (instead got seq<char>)
+    |
+171 |   var pad := "x" * 250;
+    |                  ^
+
+dfy/pf1_buf_to_n.dfy(177,27): Error: type of * must be of a numeric type, bitvector type, or a set-like type (instead got seq<char>)
+    |
+177 |   var buf2 := "007#" + "y" * 252;   // 4 + 252 = 256
+    |                            ^
+
+dfy/pf1_buf_to_n.dfy(182,27): Error: type of * must be of a numeric type, bitvector type, or a set-like type (instead got seq<char>)
+    |
+182 |   var buf3 := "abc#" + "z" * 252;   // 4 + 252 = 256
+    |                            ^
+
+dfy/pf1_buf_to_n.dfy(171,17): Error: type of right argument to * (int) must agree with the result type (seq<char>)
+    |
+171 |   var pad := "x" * 250;
+    |                  ^
+
+dfy/pf1_buf_to_n.dfy(177,27): Error: type of right argument to * (int) must agree with the result type (seq<char>)
+    |
+177 |   var buf2 := "007#" + "y" * 252;   // 4 + 252 = 256
+    |                            ^
+
+dfy/pf1_buf_to_n.dfy(182,27): Error: type of right argument to * (int) must agree with the result type (seq<char>)
+    |
+182 |   var buf3 := "abc#" + "z" * 252;   // 4 + 252 = 256
+    |                            ^
+
+6 resolution/type errors detected in pf1_buf_to_n.dfy
+
+== dfy/pf2_xml_recognizer.dfy
+dfy/pf2_xml_recognizer.dfy(186,23): Error: member 'known' does not exist in datatype '_tuple#2'
+    |
+186 |     && DecodeNamed(nm).known ==>
+    |                        ^^^^^
+
+dfy/pf2_xml_recognizer.dfy(209,16): Error: the number of left-hand sides (2) and right-hand sides (1) must match for a multi-assignment
+    |
+209 |   var dc, known := DecodeNamed(nm);
+    |                 ^^
+
+2 resolution/type errors detected in pf2_xml_recognizer.dfy
+
+== dfy/pf3_counted_dedupe.dfy
+dfy/pf3_counted_dedupe.dfy(77,27): Error: in a lemma, calls are allowed only to lemmas
+   |
+77 |   var d, a := CountedDedupe(qs);
+   |                            ^
+
+1 resolution/type errors detected in pf3_counted_dedupe.dfy
+
+== dfy/pl1_serving_contracts.dfy
+
+Dafny program verifier finished with 4 verified, 0 errors
+
+== dfy/pm1_census_semantics.dfy
+dfy/pm1_census_semantics.dfy(127,2): Error: invalid UnaryExpression
+    |
+127 |   };
+    |   ^
+
+1 parse errors detected in pm1_census_semantics.dfy
+
+== dfy/pp1_traversal_fixpoint.dfy
+dfy/pp1_traversal_fixpoint.dfy(29,9): Error: Function body type mismatch (expected set<int>, got set<set<int>>) (covariant type parameter would require set<int> <: int)
+   |
+29 | function Step(frontier: set<int>, adj: map<int, set<int>>, n: int): set<int>
+   |          ^^^^
+
+1 resolution/type errors detected in pp1_traversal_fixpoint.dfy
+
+== dfy/pr1_rubygraph_seams.dfy
+dfy/pr1_rubygraph_seams.dfy(126,14): Warning: unusual indentation in body of forall (which ends at line 127, column 41); do you perhaps need parentheses?
+    |
+126 |     invariant forall r | 0 <= r < i :: recs[r].key in store'
+    |               ^^^^^^
+
+dfy/pr1_rubygraph_seams.dfy(28,23): Warning: This ensures clause is part of a bodyless method. Add the {:axiom} attribute to it or the enclosing method to suppress this warning
+   |
+28 |   ensures Count(a + b) == Count(a) + Count(b)
+   |                        ^^
+
+dfy/pr1_rubygraph_seams.dfy(135,6): Error: LHS of array assignment must denote an array element (found map<string, string>)
+    |
+135 |       store'[r.key] := r.val;
+    |       ^^^^^^
+
+dfy/pr1_rubygraph_seams.dfy(145,24): Error: expression is not allowed to invoke a method (LoadOnce)
+    |
+145 |   ensures var s1, w1 := LoadOnce(store, recs);
+    |                         ^^^^^^^^
+
+dfy/pr1_rubygraph_seams.dfy(145,32): Error: method call is not allowed to be used in an expression context (LoadOnce)
+    |
+145 |   ensures var s1, w1 := LoadOnce(store, recs);
+    |                                 ^
+
+dfy/pr1_rubygraph_seams.dfy(145,10): Error: let expression must have same number of LHSs (found 2) as RHSs (found 1)
+    |
+145 |   ensures var s1, w1 := LoadOnce(store, recs);
+    |           ^^^
+
+dfy/pr1_rubygraph_seams.dfy(146,18): Error: expression is not allowed to invoke a method (LoadOnce)
+    |
+146 |     var s2, w2 := LoadOnce(s1, recs);
+    |                   ^^^^^^^^
+
+dfy/pr1_rubygraph_seams.dfy(146,26): Error: method call is not allowed to be used in an expression context (LoadOnce)
+    |
+146 |     var s2, w2 := LoadOnce(s1, recs);
+    |                           ^
+
+dfy/pr1_rubygraph_seams.dfy(146,4): Error: let expression must have same number of LHSs (found 2) as RHSs (found 1)
+    |
+146 |     var s2, w2 := LoadOnce(s1, recs);
+    |     ^^^
+
+dfy/pr1_rubygraph_seams.dfy(190,28): Error: expression is not allowed to invoke a method (InsertChild)
+    |
+190 |   ensures var edges', ok := InsertChild(parents, edges, e);
+    |                             ^^^^^^^^^^^
+
+dfy/pr1_rubygraph_seams.dfy(190,39): Error: method call is not allowed to be used in an expression context (InsertChild)
+    |
+190 |   ensures var edges', ok := InsertChild(parents, edges, e);
+    |                                        ^
+
+dfy/pr1_rubygraph_seams.dfy(190,10): Error: let expression must have same number of LHSs (found 2) as RHSs (found 1)
+    |
+190 |   ensures var edges', ok := InsertChild(parents, edges, e);
+    |           ^^^
+
+10 resolution/type errors detected in pr1_rubygraph_seams.dfy
+

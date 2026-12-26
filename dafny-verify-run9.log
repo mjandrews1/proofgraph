@@ -1,0 +1,43 @@
+== dfy/pc0_register_chain.dfy
+
+Dafny program verifier finished with 10 verified, 0 errors
+
+== dfy/pf1_buf_to_n.dfy
+
+Dafny program verifier finished with 19 verified, 0 errors
+
+== dfy/pf2_xml_recognizer.dfy
+
+Dafny program verifier finished with 12 verified, 0 errors
+
+== dfy/pf3_counted_dedupe.dfy
+
+Dafny program verifier finished with 5 verified, 0 errors
+
+== dfy/pl1_serving_contracts.dfy
+
+Dafny program verifier finished with 4 verified, 0 errors
+
+== dfy/pm1_census_semantics.dfy
+
+Dafny program verifier finished with 6 verified, 0 errors
+
+== dfy/pp1_traversal_fixpoint.dfy
+
+Dafny program verifier finished with 10 verified, 0 errors
+
+== dfy/pr1_rubygraph_seams.dfy
+dfy/pr1_rubygraph_seams.dfy(233,21): Error: this invariant could not be proved to be maintained by the loop
+ Related message: loop invariant violation
+    |
+233 |     invariant writes ==
+    |                      ^^
+
+dfy/pr1_rubygraph_seams.dfy(361,2): Error: assertion might not hold
+    |
+361 |   assert w1 == 2;                  // a unchanged (skip), b+c inserted
+    |   ^^^^^^
+
+
+Dafny program verifier finished with 10 verified, 2 errors
+

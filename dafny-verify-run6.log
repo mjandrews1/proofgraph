@@ -1,0 +1,207 @@
+== dfy/pf1_buf_to_n.dfy
+dfy/pf1_buf_to_n.dfy(218,9): Error: assertion might not hold
+    |
+218 |   assert ok && n == 123 && d == 2;
+    |          ^^
+
+dfy/pf1_buf_to_n.dfy(218,17): Error: assertion might not hold
+    |
+218 |   assert ok && n == 123 && d == 2;
+    |                  ^^
+
+dfy/pf1_buf_to_n.dfy(218,29): Error: assertion might not hold
+    |
+218 |   assert ok && n == 123 && d == 2;
+    |                              ^^
+
+dfy/pf1_buf_to_n.dfy(227,9): Error: assertion might not hold
+    |
+227 |   assert ok2 && n2 == 7 && d2 == 0;
+    |          ^^^
+
+dfy/pf1_buf_to_n.dfy(227,19): Error: assertion might not hold
+    |
+227 |   assert ok2 && n2 == 7 && d2 == 0;
+    |                    ^^
+
+
+Dafny program verifier finished with 18 verified, 5 errors
+
+== dfy/pf2_xml_recognizer.dfy
+dfy/pf2_xml_recognizer.dfy(273,12): Warning: unusual indentation in right-hand operand of ==> (which ends at line 274, column 54); do you perhaps need parentheses?
+    |
+273 |   assert ok ==> endPos <= |line|
+    |             ^^^
+
+
+Dafny program verifier finished with 12 verified, 0 errors
+Compilation failed because warnings were found and --allow-warnings is false
+
+== dfy/pf3_counted_dedupe.dfy
+dfy/pf3_counted_dedupe.dfy(102,12): Error: assertion might not hold
+    |
+102 |   assert a0 == 3 && d0 == 0;
+    |             ^^
+
+dfy/pf3_counted_dedupe.dfy(106,12): Error: assertion might not hold
+    |
+106 |   assert a1 == 2 && d1 == 1;
+    |             ^^
+
+dfy/pf3_counted_dedupe.dfy(106,23): Error: assertion might not hold
+    |
+106 |   assert a1 == 2 && d1 == 1;
+    |                        ^^
+
+dfy/pf3_counted_dedupe.dfy(110,12): Error: assertion might not hold
+    |
+110 |   assert a2 == 1 && d2 == 3;
+    |             ^^
+
+dfy/pf3_counted_dedupe.dfy(110,23): Error: assertion might not hold
+    |
+110 |   assert a2 == 1 && d2 == 3;
+    |                        ^^
+
+
+Dafny program verifier finished with 4 verified, 5 errors
+
+== dfy/pm1_census_semantics.dfy
+dfy/pm1_census_semantics.dfy(102,0): Error: a postcondition could not be proved on this return path
+    |
+102 | {
+    | ^
+
+dfy/pm1_census_semantics.dfy(101,4): Related location: this is the postcondition that could not be proved
+    |
+101 |     <= |(set e | e in ents && InScope(e))|
+    |     ^^
+
+dfy/pm1_census_semantics.dfy(140,0): Error: a postcondition could not be proved on this return path
+    |
+140 | {
+    | ^
+
+dfy/pm1_census_semantics.dfy(139,4): Related location: this is the postcondition that could not be proved
+    |
+139 |     <= |(set e | e in ents && InFamily(e.key) && e.kind == kind)|
+    |     ^^
+
+dfy/pm1_census_semantics.dfy(177,2): Error: assertion might not hold
+    |
+177 |   assert Census(corpus, "work") == 2;     // the two pubmed works only
+    |   ^^^^^^
+
+dfy/pm1_census_semantics.dfy(178,2): Error: assertion might not hold
+    |
+178 |   assert Census(corpus, "author") == 1;
+    |   ^^^^^^
+
+
+Dafny program verifier finished with 3 verified, 4 errors
+
+== dfy/pp1_traversal_fixpoint.dfy
+dfy/pp1_traversal_fixpoint.dfy(30,5): Warning: unusual indentation in body of forall (which ends at line 32, column 42); do you perhaps need parentheses?
+   |
+30 |   && forall v | 0 <= v < n :: v in adj
+   |      ^^^^^^
+
+dfy/pp1_traversal_fixpoint.dfy(51,2): Warning: Could not find a trigger for this quantifier. Without a trigger, the quantifier may cause brittle verification. To silence this warning, add an explicit trigger using the {:trigger} attribute. For more information, see the section on quantifier instantiation rules in the reference manual.
+   |
+51 |   set w | 0 <= w < n
+   |   ^^^
+
+dfy/pp1_traversal_fixpoint.dfy(120,2): Error: assertion might not hold
+    |
+120 |   assert 1 in Step({0}, adj, 5);
+    |   ^^^^^^
+
+dfy/pp1_traversal_fixpoint.dfy(121,2): Error: assertion might not hold
+    |
+121 |   assert forall w | w in Step({0}, adj, 5) :: w == 1;
+    |   ^^^^^^
+
+dfy/pp1_traversal_fixpoint.dfy(123,2): Error: assertion might not hold
+    |
+123 |   assert Step({1}, adj, 5) == {2};
+    |   ^^^^^^
+
+dfy/pp1_traversal_fixpoint.dfy(124,2): Error: assertion might not hold
+    |
+124 |   assert forall w | w in Step({0, 1, 2}, adj, 5) :: w in {0, 1, 2, 3};
+    |   ^^^^^^
+
+dfy/pp1_traversal_fixpoint.dfy(125,2): Error: assertion might not hold
+    |
+125 |   assert Step({0, 1, 2}, adj, 5) == {0, 1, 2, 3};   // closed already
+    |   ^^^^^^
+
+
+Dafny program verifier finished with 8 verified, 5 errors
+
+== dfy/pr1_rubygraph_seams.dfy
+dfy/pr1_rubygraph_seams.dfy(49,2): Warning: Could not find a trigger for this quantifier. Without a trigger, the quantifier may cause brittle verification. To silence this warning, add an explicit trigger using the {:trigger} attribute. For more information, see the section on quantifier instantiation rules in the reference manual.
+   |
+49 | { set y | lo <= y <= hi }
+   |   ^^^
+
+dfy/pr1_rubygraph_seams.dfy(77,0): Error: a postcondition could not be proved on this return path
+   |
+77 | {
+   | ^
+
+dfy/pr1_rubygraph_seams.dfy(71,17): Related location: this is the postcondition that could not be proved
+   |
+71 |   ensures ok ==> forall y | lo <= y <= hi && Count({y}) > 0 ::
+   |                  ^^^^^^
+
+dfy/pr1_rubygraph_seams.dfy(116,14): Error: possible violation of postcondition of forall statement
+    |
+116 |       ensures exists i | 0 <= i < |buckets| ::
+    |               ^^^^^^
+
+dfy/pr1_rubygraph_seams.dfy(134,4): Error: assertion might not hold
+    |
+134 |     assert Count({lo}) > CAP;   // lo == hi here
+    |     ^^^^^^
+
+dfy/pr1_rubygraph_seams.dfy(177,0): Error: a postcondition could not be proved on this return path
+    |
+177 | {
+    | ^
+
+dfy/pr1_rubygraph_seams.dfy(173,17): Related location: this is the postcondition that could not be proved
+    |
+173 |   ensures writes ==
+    |                  ^^
+
+dfy/pr1_rubygraph_seams.dfy(183,14): Error: this invariant could not be proved to be maintained by the loop
+ Related message: loop invariant violation
+    |
+183 |     invariant forall r | 0 <= r < i ::
+    |               ^^^^^^
+
+dfy/pr1_rubygraph_seams.dfy(185,14): Error: this invariant could not be proved to be maintained by the loop
+ Related message: loop invariant violation
+    |
+185 |     invariant forall k | k in store :: k in store' && store'[k] == store[k]
+    |               ^^^^^^
+
+dfy/pr1_rubygraph_seams.dfy(304,24): Error: a precondition for this call could not be proved
+    |
+304 |   var s1, w1 := LoadOnce(store, recs);
+    |                         ^
+
+dfy/pr1_rubygraph_seams.dfy(162,54): Related location: this is the precondition that could not be proved
+    |
+162 |   requires |(set r | 0 <= r < |recs| :: recs[r].key)| == |recs|
+    |                                                       ^^
+
+dfy/pr1_rubygraph_seams.dfy(305,2): Error: assertion might not hold
+    |
+305 |   assert w1 == 2;                  // a unchanged (skip), b+c inserted
+    |   ^^^^^^
+
+
+Dafny program verifier finished with 9 verified, 8 errors
+

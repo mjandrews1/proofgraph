@@ -1,0 +1,221 @@
+== dfy/pc0_register_chain.dfy
+dfy/pc0_register_chain.dfy(31,10): Warning: This ensures clause is part of a bodyless function. Add the {:axiom} attribute to it or the enclosing function to suppress this warning
+   |
+31 |   ensures forall a, b :: Canonical(a) == Canonical(b) ==> a == b
+   |           ^^^^^^
+
+dfy/pc0_register_chain.dfy(35,19): Warning: This ensures clause is part of a bodyless function. Add the {:axiom} attribute to it or the enclosing function to suppress this warning
+   |
+35 |   ensures |SHA(s)| == 64
+   |                    ^^
+
+dfy/pc0_register_chain.dfy(36,10): Warning: This ensures clause is part of a bodyless function. Add the {:axiom} attribute to it or the enclosing function to suppress this warning
+   |
+36 |   ensures forall s, t :: SHA(s) == SHA(t) ==> s == t
+   |           ^^^^^^
+
+dfy/pc0_register_chain.dfy(31,34): Error: cannot prove termination; try supplying a decreases clause
+   |
+31 |   ensures forall a, b :: Canonical(a) == Canonical(b) ==> a == b
+   |                                   ^
+
+dfy/pc0_register_chain.dfy(31,50): Error: cannot prove termination; try supplying a decreases clause
+   |
+31 |   ensures forall a, b :: Canonical(a) == Canonical(b) ==> a == b
+   |                                                   ^
+
+dfy/pc0_register_chain.dfy(36,28): Error: cannot prove termination; try supplying a decreases clause
+   |
+36 |   ensures forall s, t :: SHA(s) == SHA(t) ==> s == t
+   |                             ^
+
+dfy/pc0_register_chain.dfy(36,38): Error: cannot prove termination; try supplying a decreases clause
+   |
+36 |   ensures forall s, t :: SHA(s) == SHA(t) ==> s == t
+   |                                       ^
+
+dfy/pc0_register_chain.dfy(73,17): Error: this invariant could not be proved to be maintained by the loop
+ Related message: loop invariant violation
+   |
+73 |     invariant ok <==> forall k | 0 <= k < i ::
+   |                  ^^^^
+
+dfy/pc0_register_chain.dfy(84,6): Error: a postcondition could not be proved on this return path
+   |
+84 |       return;
+   |       ^^^^^^^
+
+dfy/pc0_register_chain.dfy(64,13): Related location: this is the postcondition that could not be proved
+   |
+64 |   ensures ok <==> Valid(xs)
+   |              ^^^^
+
+dfy/pc0_register_chain.dfy(99,0): Error: a postcondition could not be proved on this return path
+   |
+99 | {
+   | ^
+
+dfy/pc0_register_chain.dfy(98,15): Related location: this is the postcondition that could not be proved
+   |
+98 |   ensures Valid(xs + [e])
+   |                ^
+
+dfy/pc0_register_chain.dfy(54,2): Related location: this proposition could not be proved
+   |
+54 |   forall i | 0 <= i < |xs| ::
+   |   ^^^^^^
+
+dfy/pc0_register_chain.dfy(101,31): Error: possible violation of postcondition of forall statement
+    |
+101 |     ensures (xs + [e])[i].prev ==
+    |                                ^^
+
+dfy/pc0_register_chain.dfy(142,6): Error: assertion might not hold
+    |
+142 |       assert forall k | 0 <= k < n ::
+    |       ^^^^^^
+
+dfy/pc0_register_chain.dfy(145,6): Error: assertion might not hold
+    |
+145 |       assert forall k | 0 <= k < n ::
+    |       ^^^^^^
+
+dfy/pc0_register_chain.dfy(148,18): Error: assertion might not hold
+    |
+148 |       assert Valid(xs[..n]);
+    |                   ^
+
+dfy/pc0_register_chain.dfy(54,2): Related location: this proposition could not be proved
+   |
+54 |   forall i | 0 <= i < |xs| ::
+   |   ^^^^^^
+
+dfy/pc0_register_chain.dfy(149,18): Error: assertion might not hold
+    |
+149 |       assert Valid(ys[..n]);
+    |                   ^
+
+dfy/pc0_register_chain.dfy(54,2): Related location: this proposition could not be proved
+   |
+54 |   forall i | 0 <= i < |xs| ::
+   |   ^^^^^^
+
+
+Dafny program verifier finished with 5 verified, 12 errors
+
+== dfy/pf1_buf_to_n.dfy
+dfy/pf1_buf_to_n.dfy(168,13): Error: \u escape sequences are not permitted when Unicode chars are enabled
+    |
+168 |   var buf := "  123\u0000" + pad;   // 6 + 250 = 256
+    |              ^^^^^^^^^^^^^
+
+dfy/pf1_buf_to_n.dfy(173,14): Error: \u escape sequences are not permitted when Unicode chars are enabled
+    |
+173 |   var buf2 := "007\u0000" + "y" * 252;   // 4 + 252 = 256
+    |               ^^^^^^^^^^^
+
+dfy/pf1_buf_to_n.dfy(178,14): Error: \u escape sequences are not permitted when Unicode chars are enabled
+    |
+178 |   var buf3 := "abc\u0000" + "z" * 252;   // 4 + 252 = 256
+    |               ^^^^^^^^^^^
+
+3 parse errors detected in pf1_buf_to_n.dfy
+
+== dfy/pf2_xml_recognizer.dfy
+dfy/pf2_xml_recognizer.dfy(163,47): Error: closeparen expected
+    |
+163 | function DecodeNamed(name: seq<char>): (c: char, known: bool)
+    |                                                ^
+
+dfy/pf2_xml_recognizer.dfy(171,8): Error: \u escape sequences are not permitted when Unicode chars are enabled
+    |
+171 |   else ('\u0000', false)
+    |         ^^^^^^^^
+
+dfy/pf2_xml_recognizer.dfy(198,9): Error: \u escape sequences are not permitted when Unicode chars are enabled
+    |
+198 |     c := '\u0000';
+    |          ^^^^^^^^
+
+dfy/pf2_xml_recognizer.dfy(220,7): Error: \u escape sequences are not permitted when Unicode chars are enabled
+    |
+220 |   c := '\u0000';
+    |        ^^^^^^^^
+
+4 parse errors detected in pf2_xml_recognizer.dfy
+
+== dfy/pf3_counted_dedupe.dfy
+dfy/pf3_counted_dedupe.dfy(73,16): Error: expression is not allowed to invoke a method (CountedDedupe)
+   |
+73 |     var d, a := CountedDedupe(qs);
+   |                 ^^^^^^^^^^^^^
+
+dfy/pf3_counted_dedupe.dfy(73,29): Error: method call is not allowed to be used in an expression context (CountedDedupe)
+   |
+73 |     var d, a := CountedDedupe(qs);
+   |                              ^
+
+dfy/pf3_counted_dedupe.dfy(73,4): Error: let expression must have same number of LHSs (found 2) as RHSs (found 1)
+   |
+73 |     var d, a := CountedDedupe(qs);
+   |     ^^^
+
+3 resolution/type errors detected in pf3_counted_dedupe.dfy
+
+== dfy/pl1_serving_contracts.dfy
+dfy/pl1_serving_contracts.dfy(35,14): Error: closeparen expected
+   |
+35 |   | BadMethod(method: string)
+   |               ^
+
+dfy/pl1_serving_contracts.dfy(35,20): Error: a method must be given a name (expecting identifier)
+   |
+35 |   | BadMethod(method: string)
+   |                     ^
+
+2 parse errors detected in pl1_serving_contracts.dfy
+
+== dfy/pm1_census_semantics.dfy
+dfy/pm1_census_semantics.dfy(79,13): Error: verticalbar expected
+   |
+79 |     == |set e.key | e in ents && InScope(e) && e.kind == kind |
+   |              ^
+
+dfy/pm1_census_semantics.dfy(79,22): Error: this operator cannot be part of a chain
+   |
+79 |     == |set e.key | e in ents && InScope(e) && e.kind == kind |
+   |                       ^^
+
+dfy/pm1_census_semantics.dfy(81,18): Error: semicolon expected
+   |
+81 |   var img := set e.key | e in ents && InScope(e) && e.kind == kind;
+   |                   ^
+
+dfy/pm1_census_semantics.dfy(81,18): Error: invalid real literal (no whitespace allowed after leading dot)
+   |
+81 |   var img := set e.key | e in ents && InScope(e) && e.kind == kind;
+   |                   ^
+
+dfy/pm1_census_semantics.dfy(81,18): Error: incorrectly formatted number
+   |
+81 |   var img := set e.key | e in ents && InScope(e) && e.kind == kind;
+   |                   ^
+
+5 parse errors detected in pm1_census_semantics.dfy
+
+== dfy/pp1_traversal_fixpoint.dfy
+dfy/pp1_traversal_fixpoint.dfy(129,58): Error: invalid Ident
+    |
+129 |   var adj := map[0 := {1}, 1 := {2}, 2 := {0, 3}, 3 := set<int>{}, 4 := set<int>{}];
+    |                                                           ^
+
+1 parse errors detected in pp1_traversal_fixpoint.dfy
+
+== dfy/pr1_rubygraph_seams.dfy
+dfy/pr1_rubygraph_seams.dfy(41,46): Error: predicates do not have an explicitly declared return type; it is always bool. Unless you want to name the result: ': (result: bool)'
+   |
+41 | ghost predicate YearsRange(lo: int, hi: int): set<int>
+   |                                               ^^^^^^^^
+
+1 parse errors detected in pr1_rubygraph_seams.dfy
+
