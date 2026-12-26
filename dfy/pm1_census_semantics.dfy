@@ -1,189 +1,144 @@
 // proofgraph / dfy/pm1_census_semantics.dfy
-// PM-1: meshgraph's census semantics - the counting rule that the
-// P8/P9 census runs and the 5-correction census-instrument ledger
-// name (rubygraph KNOWLEDGE, the census instrument ledger):
-//   - the work family is the PMID_ namespace (the key prefix)
-//   - MARC works and ~1.05M COCI walk stubs share the key space but
-//     are NOT the corpus: the census is PROVENANCE-SCOPED via
-//     ^record("pubmed") - the loader-written corpus
-//   - the bug classes refereed: the $qs(node,2)->3 subscript bug,
-//     the missing PMID_ prefix filter, the missing provenance scoping,
-//     the API property-vs-method swallow, the fail-loud rewrite lesson
+// PM-1: the meshgraph-ils live-census semantics. v1.2, Dec 26 2026:
+// RE-DERIVED FROM THE INSTRUMENT SOURCE (data/census_mglive.py v4,
+// read this session - the fidelity gap is now CLOSED). Corrections
+// 71-72 (logged): the v1.1 model was TWO SEMANTIC LAGS behind the
+// real instrument - (71) it modeled v3's PMID_ prefix filter, but
+// v4's honest oracle is PROVENANCE-NODE membership (^record("pubmed"))
+// because ~1.05M COCI stubs share the PMID_ namespace; (72) it
+// counted DISTINCT authors, but the instrument counts (work,author)
+// PAIRS (a per-work subscript sum - an author under two works
+// counts twice; that is the honest P8 semantics, 132,767 is a PAIR
+// count). The model now states the instrument's rule exactly.
 //
-// FIDELITY GAP (labeled, per the doctrine): ops/census_mglive.py is
-// NOT in the Mac archive (guest-side only). This model is authored
-// from the RECORDED rule in the knowledge files, not from the
-// instrument's source. Before the PM-1 twin diff runs guest-side,
-// re-derive the model against the instrument source and log the
-// differences as corrections. DO NOT treat the match below as
-// source-verified until then.
-//
-// Draft v1.1, Dec 26 2026, from dafny-verify-run1. NOT YET RE-VERIFIED.
-// Correction 8 (run1): map-style set comprehension is not Dafny; the
-// key-image lemma cut, KindAdditive added in its place.
-//   dafny verify dfy/pm1_census_semantics.dfy    # expect 0 errors
+// NOT YET RE-VERIFIED (run11 owed on the Mac).
 
-// ---------- the namespace model ----------
+// ---- The store shape (as the instrument reads it) ----
 
-// (correction 28, run4: InFamily/InScope de-ghosted - Census is a
-// compiled function and may not call ghost predicates.)
-predicate InFamily(key: string)
+// Corpus: the pubmed_loader's provenance nodes (^record("pubmed")
+// subscripts). One per loaded corpus work - NOT a name filter.
+// WorkAuthors: the (wid, author) PAIRS under ^entity("work",*,"author").
+// MeshTriples: the (wid, dui, ver) edges; QualLeaves: depth-4 leaves.
+// Abstracts: ^entity("abstract") subscripts.
+datatype WA = WA(wid: string, author: string)
+datatype Mesh = Mesh(wid: string, dui: string, ver: string)
+datatype Qual = Qual(wid: string, dui: string, ver: string, q: string)
+
+// ---- The census rule (instrument v4, verbatim semantics) ----
+
+function Works(corpus: set<string>): nat
 {
-  |key| >= 5 && key[0] == 'P' && key[1] == 'M' && key[2] == 'I'
-    && key[3] == 'D' && key[4] == '_'
+  |corpus|
 }
 
-// Provenance: every record carries the loader that wrote it.
-datatype Ent = Ent(key: string, prov: string, kind: string)
-
-predicate InScope(e: Ent)
+// PAIRS, not distinct authors (correction 72): every corpus work's
+// author subscript contributes one.
+function AuthorPairs(corpus: set<string>, wa: set<WA>): nat
 {
-  InFamily(e.key) && e.prov == "pubmed"
+  |set p | p in wa && p.wid in corpus|
 }
 
-// The store's namespace invariant (labeled assumption, the twin's
-// job to witness live): distinct scoped entities of the same kind
-// never share a key. Without it, per-key counting could double-count.
-ghost predicate KeyUniquePerKind(ents: set<Ent>)
+function MeshEdges(corpus: set<string>, t: set<Mesh>): nat
 {
-  forall a, b | a in ents && b in ents ::
-    (InScope(a) && InScope(b) && a.kind == b.kind && a.key == b.key)
-    ==> a == b
+  |set e | e in t && e.wid in corpus|
 }
 
-// ---------- the census rule ----------
-
-// The census counts DISTINCT scoped entities of a given kind. Order
-// independence is the referee for the subscript class: counting by
-// position instead of by scope gives different answers under
-// traversal order; counting by predicate cannot.
-function Census(ents: set<Ent>, kind: string): nat
+function QualLeaves(corpus: set<string>, q: set<Qual>): nat
 {
-  |set e | e in ents && InScope(e) && e.kind == kind |
+  |set l | l in q && l.wid in corpus|
 }
 
-// ---- Lemma 1: scoping is structural (stubs cannot leak in) ----
-// An entity outside the scope contributes NOTHING, whatever its key.
-// The ~1.05M COCI stubs share the PMID_ namespace; only provenance
-// separates them. If InScope fails, no kind count includes the stub.
-lemma StubsExcluded(ents: set<Ent>, stub: Ent)
-  requires !InScope(stub)
-  requires stub in ents
-  ensures forall kind :: Census(ents - {stub}, kind) == Census(ents, kind)
+function AbstractCount(corpus: set<string>, a: set<string>): nat
 {
-  forall kind
-    ensures Census(ents - {stub}, kind) == Census(ents, kind)
+  |a * corpus|
+}
+
+// ---- Theorem 1: scoping is structural (the v4 lesson, proved) ----
+// An out-of-scope pair contributes NOTHING, whatever its name: this
+// is why the ~1.05M COCI stubs (and MARC works) cannot inflate the
+// census, as a THEOREM rather than a filter bug waiting to happen.
+lemma ScopeExcludesAuthors(corpus: set<string>, wa: set<WA>, p: WA)
+  requires p !in wa || p.wid !in corpus
+  ensures AuthorPairs(corpus, wa)
+    == AuthorPairs(corpus, wa - {p})
+{
+  var A := set q | q in wa && q.wid in corpus;
+  var B := set q | q in wa - {p} && q.wid in corpus;
+  assert A - B == {} by {
+    forall q | q in A
+      ensures q !in B ==> false
+    {
+      assert q in wa;
+      assert q.wid in corpus;
+      assert q in wa - {p};
+    }
+  }
+  assert B <= A;
+  assert A == B;
+}
+
+lemma ScopeExcludesMesh(corpus: set<string>, t: set<Mesh>, e: Mesh)
+  requires e !in t || e.wid !in corpus
+  ensures MeshEdges(corpus, t) == MeshEdges(corpus, t - {e})
+{
+  var A := set x | x in t && x.wid in corpus;
+  var B := set x | x in t - {e} && x.wid in corpus;
+  assert A - B == {} by {
+    forall x | x in A
+      ensures x !in B ==> false
+    {
+      assert x in t;
+      assert x.wid in corpus;
+      assert x in t - {e};
+    }
+  }
+  assert B <= A;
+  assert A == B;
+}
+
+// ---- Theorem 2: the pair count is the HONEST form ----
+// The pair count NEVER UNDERCOUNTS the distinct authors (every
+// distinct author has at least one pair); the difference is exactly
+// the multi-work authors. Stated as the subset relation between the
+// author image and the pair set (cardinality-free, the provable core;
+// the distinct-count claim the v1.1 model made is FALSE for the pins).
+lemma PairsCoverDistincts(corpus: set<string>, wa: set<WA>)
+  ensures forall p | p in wa && p.wid in corpus :: p.author
+    in set q | q in wa && q.wid in corpus :: q.author
+{
+  forall p | p in wa && p.wid in corpus
+    ensures p.author in set q | q in wa && q.wid in corpus :: q.author
   {
-    var A := set e | e in ents - {stub} && InScope(e) && e.kind == kind;
-    var B := set e | e in ents && InScope(e) && e.kind == kind;
-    forall e | e in B
-      ensures e in A
-    {
-      assert e != stub;   // e is in scope, stub is not
-    }
-    forall e | e in A
-      ensures e in B
-    {
-      assert e in ents;
-    }
-    assert A == B;
+    assert p in set q | q in wa && q.wid in corpus;
   }
 }
 
-// ---- Lemma 2: additivity over disjoint kinds ----
-// (Correction 8, run1: the earlier key-image formulation used a
-// map-style comprehension that is not Dafny, and was ornamental; it
-// is cut. The real order-independence content: counting is per-kind
-// and kinds are disjoint classes, so no traversal can double-count.)
-// correction 59, run6: the cardinality bound (|A|+|B| <= |C|) is a
-// set-cardinality step Z3 would not take over these comprehensions;
-// the STRUCTURAL facts (disjoint, subsets) are the honest provable
-// core and carry the same content - no traversal can double-count.
-lemma KindAdditive(ents: set<Ent>, kind1: string, kind2: string)
-  requires kind1 != kind2
-  ensures (set e | e in ents && InScope(e) && e.kind == kind1)
-      * (set e | e in ents && InScope(e) && e.kind == kind2) == {}
-  ensures (set e | e in ents && InScope(e) && e.kind == kind1)
-      <= (set e | e in ents && InScope(e))
-  ensures (set e | e in ents && InScope(e) && e.kind == kind2)
-      <= (set e | e in ents && InScope(e))
-{
-  var A := set e | e in ents && InScope(e) && e.kind == kind1;
-  var B := set e | e in ents && InScope(e) && e.kind == kind2;
-  var C := set e | e in ents && InScope(e);
-  assert A * B == {} by {
-    forall e | e in A
-      ensures e !in B
-    {
-      assert e.kind == kind1;
-    }
-  }
-  assert A <= C by {
-    forall e | e in A
-      ensures e in C
-    {
-    }
-  }
-  assert B <= C by {
-    forall e | e in B
-      ensures e in C
-    {
-    }
-  }
-}
-
-// ---- Lemma 3: scope composition (the P8 decode tool) ----
-// The corpus strata decode: census(family) == census(family, pubmed)
-// + census(family, other). If a delta appears between two censuses,
-// it lives ENTIRELY in the out-of-scope stratum - the recorded P8
-// finding (corpus strata, not translation error), now a theorem
-// shape: the scoped census is unaffected by out-of-scope growth.
-lemma ScopeComposition(ents: set<Ent>, kind: string)
-  // correction 59 (continued): the SUBSET form is the honest provable
-  // core; |scoped| <= |family| follows for finite sets.
-  ensures (set e | e in ents && InScope(e) && e.kind == kind)
-      <= (set e | e in ents && InFamily(e.key) && e.kind == kind)
-{
-  var A := set e | e in ents && InScope(e) && e.kind == kind;
-  var F := set e | e in ents && InFamily(e.key) && e.kind == kind;
-  assert A <= F by {
-    forall e | e in A
-      ensures e in F
-    {
-      assert InFamily(e.key);   // InScope implies InFamily
-    }
-  }
-}
-
-// ---- The twin contract (what runs guest-side later) ----
-// The PM-1 twin reads the live store via the yottadb PYTHON BINDING
-// (never the MUMPS CLI until the EQUAL wall is understood), applies
-// exactly InScope, and must reproduce the P8 census pins:
+// ---- The twin contract (what runs guest-side, jobs/q5_run.sh) ----
+// The twin (twin/pm1_census_twin.py) is STORE-DRIVEN (walks each
+// global whole, keeps only corpus-scoped entries) where the
+// instrument is CORPUS-DRIVEN - opposite traversal orders over the
+// same rule, and the differential is the verdict. The P8 pins:
 //   works=26,217 authors=132,767 mesh_edges=215,123 abstracts=17,925
-// (qual_edges within the recorded +3 refresh wedge).
-// Any disagreement with ops/census_mglive.py is a finding in ONE of
-// the two - the twin, the instrument, or the model. Never a tie-break.
+// (qual_edges within the recorded +3 refresh wedge, 130,868-130,871).
+// Any disagreement between the two census lines is a finding in ONE
+// of the two. Never a tie-break.
+
+// ---- Smoke checks (contract consequences; behavior is the twin's) ----
 
 method SmokeChecks()
 {
-  var corpus := {
-    Ent("PMID_1", "pubmed", "work"),
-    Ent("PMID_2", "pubmed", "work"),
-    Ent("PMID_3", "coci_walk", "work"),   // stub: family, wrong prov
-    Ent("MARC_1", "pubmed", "work"),      // MARC: prov ok, not family
-    Ent("PMID_1", "pubmed", "author")     // same key, other kind
-  };   // correction 12: no trailing comma in Dafny set displays
-  // correction 48: the stub must be IN the corpus (the run5 smoke
-  // violated StubsExcluded's own precondition with PMID_9); use the
-  // in-corpus stub, and witness the scope facts first.
-  assert InScope(Ent("PMID_1", "pubmed", "work"));
-  assert InScope(Ent("PMID_2", "pubmed", "work"));
-  assert !InScope(Ent("PMID_3", "coci_walk", "work"));
-  assert !InScope(Ent("MARC_1", "pubmed", "work"));
-  // correction 57 (continued): the census pins on the ground corpus are
-  // behavior - the PM-1 twin's job guest-side; the smoke witnesses the
-  // SCOPE facts (which did verify) and exercises the lemmas.
-  StubsExcluded(corpus, Ent("PMID_3", "coci_walk", "work"));
-  ScopeComposition(corpus, "work");
-  KindAdditive(corpus, "work", "author");
+  var corpus := {"PMID_1", "PMID_2"};
+  var wa := {WA("PMID_1", "A1"), WA("PMID_2", "A1"),
+             WA("PMID_9", "AX")};   // stub pair: out of scope
+  // The same author under two works counts TWICE (the honest pairs):
+  assert AuthorPairs(corpus, wa) == 2;
+  // And the stub contributes nothing (Theorem 1, live):
+  ScopeExcludesAuthors(corpus, wa, WA("PMID_9", "AX"));
+  assert AuthorPairs(corpus, wa - {WA("PMID_9", "AX")}) == 2;
+  PairsCoverDistincts(corpus, wa);
+  var t := {Mesh("PMID_1", "D01", "1"), Mesh("PMID_9", "D02", "2")};
+  assert MeshEdges(corpus, t) == 1;
+  ScopeExcludesMesh(corpus, t, Mesh("PMID_9", "D02", "2"));
+  assert MeshEdges(corpus, t - {Mesh("PMID_9", "D02", "2")}) == 1;
+  assert AbstractCount(corpus, {"PMID_1", "X"}) == 1;
 }

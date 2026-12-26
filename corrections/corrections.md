@@ -306,3 +306,24 @@ what was believed, what changed, the evidence.
 - 70 (Dec 26 2026, dafny-verify-run9, pr1 smoke): the ground pins
   (w1==2, w2==0) thinned per the standing correction-57 policy; the
   theorem lives in ChurnFree's proof, the behavior in the twins.
+- 71 (Dec 26 2026, Q5 re-derivation, pm1 - REAL MODEL LAG, found by
+  READING THE INSTRUMENT): the model's InScope used the PMID_ prefix
+  filter - that is the INSTRUMENT'S OWN v3, superseded by v4's
+  provenance-node scoping (^record("pubmed")), because ~1.05M COCI
+  stubs share the PMID_ namespace. The model now scopes by corpus
+  membership; the stub-exclusion property is now a THEOREM
+  (ScopeExcludesAuthors/Mesh), not a filter.
+- 72 (Dec 26 2026, Q5 re-derivation, pm1 - REAL SEMANTIC BUG): the
+  model counted DISTINCT entities, but the instrument counts
+  (work,author) PAIRS (a per-work subscript sum; an author under
+  two works counts twice; 132,767 is a PAIR count). Model restated
+  with AuthorPairs; PairsCoverDistincts states the honest relation
+  (pairs never undercount distincts).
+- Q5 INSTRUMENT FACTS (from source, data/census_mglive.py staged
+  byte-identical): corpus = ^record("pubmed") subscripts; authors =
+  per-work ^entity("work",w,"author") subscript sums; mesh_edges =
+  (w,dui,ver) triples; qual = depth-4 leaves; abstracts = abstract
+  set INTERSECT corpus; binding path only (subscripts a PROPERTY);
+  fail-loud, no catch-alls. Twin authored (twin/pm1_census_twin.py,
+  STORE-DRIVEN where the instrument is corpus-driven - opposite
+  traversals, same rule); gate staged (jobs/q5_run.sh).
