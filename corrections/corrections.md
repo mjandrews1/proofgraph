@@ -319,7 +319,7 @@ what was believed, what changed, the evidence.
   two works counts twice; 132,767 is a PAIR count). Model restated
   with AuthorPairs; PairsCoverDistincts states the honest relation
   (pairs never undercount distincts).
-- Q5 INSTRUMENT FACTS (from source, data/census_mglive.py staged
+  Q5 INSTRUMENT FACTS (from source, data/census_mglive.py staged
   byte-identical): corpus = ^record("pubmed") subscripts; authors =
   per-work ^entity("work",w,"author") subscript sums; mesh_edges =
   (w,dui,ver) triples; qual = depth-4 leaves; abstracts = abstract
@@ -346,3 +346,43 @@ what was believed, what changed, the evidence.
   static snapshot; the P8 numbers are the ANCHOR and the DIFFERENTIAL
   is the verdict. Twin gate made differential-aware; the pin gate
   removed.
+- 76 (Dec 26 2026, run13 attempt): a block-level `ensures` on an if
+  statement in WalkClosed was a PARSE ERROR ("lbrace expected") - the
+  hint was redundant anyway (the lemma postcondition covers both
+  branches); removed. Meta-lesson: the ledger's own editor mangled
+  an unrelated line while logging this (caught by re-read, restored) -
+  re-read after every edit, the doctrine applies to the instruments'
+  author too.
+- 77 (Dec 26 2026, run13 decode): THREE lessons in one run. (a) Z3
+  owns NO cardinality monotonicity (|A| < |B| from A proper-subset B
+  is NOT an axiom): build every cardinality comparison from DISJOINT
+  DECOMPOSITIONS (uni == comp + frontier; comp-{x} == comp2 + rest)
+  plus singleton-add; the bare subset asserts failed. (b) A function
+  consumed as another's argument needs its bounds in its ENSURES
+  (CteFix lacked `forall v | v in CteFix(...)` - Step's precondition
+  on the fixpoint failed; added). (c) A smoke call whose PRECONDITION
+  needs ground comprehension cardinality (WalkClosed({0},5,...)) is
+  the correction-57 class - call the lemma that carries the bound
+  internally (CteStableWithinN) instead. Element-wise proofs for
+  comprehension equalities (the forall route) when the bare assert
+  has no trigger.
+- 78 (Dec 26 2026, run13 iterate 3): the triggerless-universe lesson.
+  Bare `set v | 0 <= v < n` comprehensions WARN (no trigger for v) and
+  set-difference vs comprehension are NOT equated by Z3 for the
+  precondition (|Uni(n) - frontier| vs |set v|...| - one error, zero
+  failing asserts, the classic silent-mismatch shape). FIX: name the
+  universe as a RECURSIVE BUILDER (function Uni with |Uni(n)| == n
+  and the bounds in its ensures, singleton-add construction) and state
+  every complement as Uni(n) - frontier - the builder's membership
+  carries its own trigger, the cardinality comes free, and no
+  comprehension appears anywhere. Warnings fail clean builds; the
+  builder pattern is the standing cure for triggerless universe sets.
+- 79 (Dec 26 2026, run13 CLEAN - 18 verified, 0 errors, 0 warnings):
+  the obligations are closed. Final lesson (iterate 4): a universe
+  builder's membership must be BIDIRECTIONAL in the ensures - "every
+  member is bounded" alone leaves four downstream errors ("every
+  bounded node is a member" was the missing half). The full run13
+  chain: parse errors (76), monotonicity-via-decomposition (77),
+  the named-builder cure for triggerless comprehensions (78), the
+  bidirectional universe (79). Walk==CteFix and CteStableWithinN now
+  STAND; prologgraph's G3 has its foundation.
