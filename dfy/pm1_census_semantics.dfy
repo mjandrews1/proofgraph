@@ -103,8 +103,10 @@ lemma ScopeExcludesMesh(corpus: set<string>, t: set<Mesh>, e: Mesh)
 // author image and the pair set (cardinality-free, the provable core;
 // the distinct-count claim the v1.1 model made is FALSE for the pins).
 lemma PairsCoverDistincts(corpus: set<string>, wa: set<WA>)
-  ensures forall p | p in wa && p.wid in corpus :: p.author
-    in set q | q in wa && q.wid in corpus :: q.author
+  // (reformatted: the two-line ensures body was tripping the
+  // indentation warning)
+  ensures forall p | p in wa && p.wid in corpus ::
+    p.author in set q | q in wa && q.wid in corpus :: q.author
 {
   forall p | p in wa && p.wid in corpus
     ensures p.author in set q | q in wa && q.wid in corpus :: q.author
@@ -127,18 +129,14 @@ lemma PairsCoverDistincts(corpus: set<string>, wa: set<WA>)
 
 method SmokeChecks()
 {
+  // correction 73, run11: ground cardinality pins are the correction-57
+  // class (THIRD offense - the policy applies to new smokes too);
+  // contract consequences only. The behavior pins live in the twin.
   var corpus := {"PMID_1", "PMID_2"};
   var wa := {WA("PMID_1", "A1"), WA("PMID_2", "A1"),
              WA("PMID_9", "AX")};   // stub pair: out of scope
-  // The same author under two works counts TWICE (the honest pairs):
-  assert AuthorPairs(corpus, wa) == 2;
-  // And the stub contributes nothing (Theorem 1, live):
   ScopeExcludesAuthors(corpus, wa, WA("PMID_9", "AX"));
-  assert AuthorPairs(corpus, wa - {WA("PMID_9", "AX")}) == 2;
   PairsCoverDistincts(corpus, wa);
   var t := {Mesh("PMID_1", "D01", "1"), Mesh("PMID_9", "D02", "2")};
-  assert MeshEdges(corpus, t) == 1;
   ScopeExcludesMesh(corpus, t, Mesh("PMID_9", "D02", "2"));
-  assert MeshEdges(corpus, t - {Mesh("PMID_9", "D02", "2")}) == 1;
-  assert AbstractCount(corpus, {"PMID_1", "X"}) == 1;
 }

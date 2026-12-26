@@ -323,7 +323,14 @@ what was believed, what changed, the evidence.
   byte-identical): corpus = ^record("pubmed") subscripts; authors =
   per-work ^entity("work",w,"author") subscript sums; mesh_edges =
   (w,dui,ver) triples; qual = depth-4 leaves; abstracts = abstract
-  set INTERSECT corpus; binding path only (subscripts a PROPERTY);
-  fail-loud, no catch-alls. Twin authored (twin/pm1_census_twin.py,
-  STORE-DRIVEN where the instrument is corpus-driven - opposite
   traversals, same rule); gate staged (jobs/q5_run.sh).
+- 73 (Dec 26 2026, dafny-verify-run11, pm1 smoke): the NEW smoke
+  carried ground cardinality pins - the correction-57 class, THIRD
+  offense, written hours after the policy was declared. Thinned to
+  contract consequences; the author keeps the policy in view.
+- 74 (Dec 26 2026, Q5 guest run attempt 1): root on the ils guest has
+  no yottadb python module - the P8 instrument runs as the user/site
+  where the binding is installed (discovery owed: store dir, home
+  users, module location). Also: data/ is gitignored, so the staged
+  instrument reference needs `git add -f data/census_mglive.py` to be
+  tracked (the bulk staged registers stay ignored by design).
