@@ -47,14 +47,20 @@ No verdict without a run, no run without a prereg.
 
 | Module | Target | Status |
 |---|---|---|
-| PC-0 `dfy/pc0_register_chain.dfy` | all (register chain) | draft v1.1, not run |
-| PF-1 `dfy/pf1_buf_to_n.dfy` | forthgraph BUF>N | draft v1.1, not run |
-| PF-2 `dfy/pf2_xml_recognizer.dfy` | forthgraph byte parser | draft v1.1, not run |
-| PF-3 `dfy/pf3_counted_dedupe.dfy` | forthgraph dedupe | draft v1, not run |
-| PM-1 `dfy/pm1_census_semantics.dfy` | meshgraph census | draft v1, not run (fidelity gap labeled: instrument source is guest-only) |
-| PR-1 `dfy/pr1_rubygraph_seams.dfy` | rubygraph (split_buckets, churn-free, FK) | draft v1, not run |
-| PL-1 `dfy/pl1_serving_contracts.dfy` | luagraph (PARKED) | draft v1, not run |
-| PP-1 `dfy/pp1_traversal_fixpoint.dfy` | prologgraph (PARKED) | draft v1 (roughest), not run |
+| PC-0 `dfy/pc0_register_chain.dfy` | all (register chain) | **VERIFIED** (Dafny 4.11.0, run 4, 10/0) |
+| PF-1 `dfy/pf1_buf_to_n.dfy` | forthgraph BUF>N | **VERIFIED** (run 7, 19/0) |
+| PF-2 `dfy/pf2_xml_recognizer.dfy` | forthgraph byte parser | **VERIFIED** (run 7, 12/0) |
+| PF-3 `dfy/pf3_counted_dedupe.dfy` | forthgraph dedupe | **VERIFIED** (run 7, 5/0) |
+| PM-1 `dfy/pm1_census_semantics.dfy` | meshgraph census | **VERIFIED** (run 7, 6/0; instrument-source fidelity gap labeled for the Q5 twin) |
+| PR-1 `dfy/pr1_rubygraph_seams.dfy` | rubygraph (split_buckets, churn-free, FK) | **VERIFIED** (run 10, 12/0) |
+| PL-1 `dfy/pl1_serving_contracts.dfy` | luagraph (PARKED) | **VERIFIED** (run 3, 4/0) |
+| PP-1 `dfy/pp1_traversal_fixpoint.dfy` | prologgraph (PARKED) | **VERIFIED** (run 9, 10/0; deferred obligations recorded: Walk==CteFix, n-rounds bound, Step trigger seam) |
+
+**Q3/Q4 CLOSED GREEN on real pinned bytes** (jobs/pf23_run.sh, Dec 26
+2026): the independent Python twin reproduced all four 2026 pins
+(31110/76/633885/65360) with dupes 0 and divergence 0, staging shas
+exact-matched to the register pins. 70 corrections across 10
+verification runs are logged in corrections/corrections.md.
 
 Supporting artifacts: `twin/pc0_verify.py` (independent Python verifier +
 fault injection, Q1(b)), `twin/pf1_buf_to_n.py` (the PF-1 model twin),
@@ -78,6 +84,50 @@ verification (Mac; Dafny is absent from the agent sandbox, verified).
   `register/proofgraph.jsonl`).
 - `corrections/corrections.md` - the corrections log; corrections are
   NEW ENTRIES, never edits.
+
+## Related
+
+## Standing lessons (distilled from the 75 corrections)
+
+Transferable dialect lessons from ten verification runs, for any
+future Dafny referee work:
+
+1. **ITE-free quantifiers**: never write `if A then X else Y` inside a
+   quantifier; use the guard form. Both branches are always well-
+   formed (the pf1 lesson).
+2. **Trigger-carrying guards**: a comprehension whose guard has no term
+   containing the bound variable WILL instantiate by luck - one run
+   passes, the next fails on identical code. Name the membership test
+   as a predicate that carries the variable (the pp1 Step lesson).
+   The verifier's trigger warnings are diagnoses, not noise - and
+   warnings FAIL clean builds.
+3. **Parenthesize nested foralls**: an unparenthesized conjunction of
+   foralls can silently nest one inside the other's body (the pp1 Dom
+   misparse).
+4. **Ghost boundaries**: a ghost predicate called from compiled code
+   is a resolution error; ghost functions may not appear in compiled
+   expressions. Decide ghost-ness at authoring (the pl1/pp1 lessons).
+5. **Finiteness needs visible bounds**: keep the arithmetic bound in
+   the comprehension guard even when a named predicate carries the
+   trigger (the pr1 YearsRange lesson).
+6. **Fixtures mirror the real corpus**: a fixture written from the
+   author's memory inherits the author's mistakes; only the real
+   corpus caught the singular-tag typo. Read the real structure from
+   source (the pf twin lesson).
+7. **Smokes assert contract consequences only**: ground pins
+   (w1==2, |comprehension|==k) are behavior, not proofs - they cost
+   three corrections in three smokes. The theorem lives in the lemma;
+   the behavior lives in the twin.
+8. **Cardinality steps are explicit**: when an invariant tracks
+   |set|+1 against comprehension growth, assert the per-case singleton
+   add; Z3 does not find it alone (the pr1 writes lesson). And
+   pairwise-distinct preconditions beat pigeonhole derivations - Z3
+   lacks the image bound.
+9. **Never pin a live store to a static snapshot**: the P8 numbers are
+   an anchor; the verdict is the differential (the Q5 lesson).
+10. **Port the sibling's corrections**: lessons already banked in a
+    sibling's ledger must be PORTED, not relearned - the mkdir_p
+    lesson was forthgraph's correction 5 and got relearned anyway.
 
 ## Related
 
