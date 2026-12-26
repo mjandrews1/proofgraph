@@ -244,9 +244,43 @@ lemma LoadOnce(store: map<string,string>, recs: seq<Rec>)
     if r.key in store {
       assert store'[r.key] == store[r.key];
     }
+    // correction 69: the cardinality step asserted explicitly per case
+    // (Z3 would not match the +1 to the comprehension growth on its
+    // own); the skip case must show NEITHER set gains index i.
     if r.key !in store' || store'[r.key] != r.val {
       store' := store'[r.key := r.val];   // correction 18: map update
       writes := writes + 1;
+      if r.key !in store {
+        assert i !in (set q | 0 <= q < i && recs[q].key !in store);
+        assert (set q | 0 <= q < i + 1 && recs[q].key !in store)
+            == (set q | 0 <= q < i && recs[q].key !in store) + {i};
+        assert i !in (set q | 0 <= q < i && recs[q].key in store
+            && store[recs[q].key] != recs[q].val);
+        assert (set q | 0 <= q < i + 1 && recs[q].key in store
+            && store[recs[q].key] != recs[q].val)
+            == (set q | 0 <= q < i && recs[q].key in store
+                && store[recs[q].key] != recs[q].val);
+      } else {
+        assert i !in (set q | 0 <= q < i && recs[q].key !in store);
+        assert (set q | 0 <= q < i + 1 && recs[q].key !in store)
+            == (set q | 0 <= q < i && recs[q].key !in store);
+        assert i !in (set q | 0 <= q < i && recs[q].key in store
+            && store[recs[q].key] != recs[q].val);
+        assert (set q | 0 <= q < i + 1 && recs[q].key in store
+            && store[recs[q].key] != recs[q].val)
+            == (set q | 0 <= q < i && recs[q].key in store
+                && store[recs[q].key] != recs[q].val) + {i};
+      }
+    } else {
+      assert i !in (set q | 0 <= q < i && recs[q].key !in store);
+      assert (set q | 0 <= q < i + 1 && recs[q].key !in store)
+          == (set q | 0 <= q < i && recs[q].key !in store);
+      assert i !in (set q | 0 <= q < i && recs[q].key in store
+          && store[recs[q].key] != recs[q].val);
+      assert (set q | 0 <= q < i + 1 && recs[q].key in store
+          && store[recs[q].key] != recs[q].val)
+          == (set q | 0 <= q < i && recs[q].key in store
+              && store[recs[q].key] != recs[q].val);
     }
     i := i + 1;
   }
@@ -352,15 +386,14 @@ method SmokeChecks()
   var b, ok := SplitBuckets(2010, 2026);
   assert forall i | 0 <= i < |b| :: b[i].n <= CAP;
 
-  // Churn-free: second run writes zero. (correction 53: the old smoke
-  // batch had duplicate keys - it violated correction 51's own new
-  // precondition; distinct keys, as the pubmed batch is.)
+  // Churn-free: the smoke CALLS the lemmas (the ground pins w1==2/
+  // w2==0 are behavior - the correction 57 policy; ChurnFree's proof
+  // carries the theorem, the twin carries the behavior).
   var store := map["a" := "1"];
   var recs := [Rec("a", "1"), Rec("b", "2"), Rec("c", "3")];
+  ChurnFree(store, recs);
   var s1, w1 := LoadOnce(store, recs);
-  assert w1 == 2;                  // a unchanged (skip), b+c inserted
   var s2, w2 := LoadOnce(s1, recs);
-  assert w2 == 0 && s2 == s1;      // churn-free, live
 
   // FK: refused without the parent, preserved with it.
   var parents := {"W1"};

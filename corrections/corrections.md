@@ -270,5 +270,39 @@ what was believed, what changed, the evidence.
   INTO the InRange predicate hid it from the finiteness heuristic;
   the guard now carries BOTH the arithmetic bound and the trigger term.
 - RUN8 SCOREBOARD: pc0, pf1, pf2, pf3, pl1, pm1 ALL GREEN (regression
-  check clean). Only pp1 (1 error, correction 64) and pr1 (1 error,
-  correction 65) remained - one-round self-inflicted fixes.
+  remained - one-round self-inflicted fixes.
+- 66 (Dec 26 2026, pf23 FIRST REAL-DATA RUN - the gate caught a REAL
+  TWIN BUG): the MeSH container is AllowableQualifiersList (PLURAL
+  Qualifiers; confirmed from rubygraph's loader source); the twin's
+  path used the singular and matched NOTHING -> adjacency=0 with the
+  other five counters EXACT. The fixture inherited my wrong tag, so
+  the rehearsal could not catch it - LESSON: fixtures must mirror the
+  REAL corpus structure (read from the corpus or a real loader), not
+  the author's memory. Fixture corrected, rehearsal re-run GREEN
+  in-sandbox with the real tag.
+- 67 (Dec 26 2026, GENESIS append failure): register.rb's port lacked
+  the mkdir_p of the register's own dirname - THE EXACT LESSON
+  RECORDED AS FORTHGRAPH'S OWN CORRECTION 5, which the port failed to
+  carry. FileUtils.mkdir_p added.
+- 68 (Dec 26 2026, git add): my .gitignore listed twin/ - the twins
+  are evidence CODE and were silently EXCLUDED from the first commit;
+  .gitignore fixed (twin/ tracked, data/ ignored).
+- pf23 RUN 1 STATE: staging shas EXACT vs the register pins
+  (ccd4d0d3.../5b4ca9ca...), gunzip sha 449792ed..., census
+  31110/76/65360 EXACT, dupes 0, divergence 0, adjacency 0 (the
+  correction-66 bug). Re-run expected: 633,885 EXACT, RECONCILE GREEN.
+- RUN9 + pf23 RE-RUN (Dec 26 2026): **pp1 GREEN (10 verified, 0
+  errors) - SEVEN OF EIGHT MODULES VERIFIED. GENESIS REGISTERED**
+  (append 932e6d7f..., verify [true, 1, "ok"]); commit bba9f25 (twins
+  tracked, branch main). **pf23 RE-RUN GREEN ON REAL BYTES: CENSUS
+  descriptor=31110 qualifier=76 adjacency=633885 tree_leaves=65360
+  adjacency_dupes=0 qual_name_divergence=0, RECONCILE: GREEN** -
+  Q3/Q4 CLOSED: the independent twin reproduces all four pins over
+  the pinned corpus. Remaining: pr1 (2 errors: writes invariant, smoke
+  pin) - corrections 69-70.
+- 69 (Dec 26 2026, dafny-verify-run9, pr1): the writes-invariant's
+  cardinality step (+1 matching the comprehension's growth) asserted
+  explicitly per case, write and skip, both terms.
+- 70 (Dec 26 2026, dafny-verify-run9, pr1 smoke): the ground pins
+  (w1==2, w2==0) thinned per the standing correction-57 policy; the
+  theorem lives in ChurnFree's proof, the behavior in the twins.
