@@ -5,6 +5,7 @@
 # ENTRIES, never edits.
 
 require "digest"
+require "fileutils"
 require "json"
 require "time"
 
@@ -14,6 +15,10 @@ def last_hash(path)
 end
 
 def register_append(path, type, payload)
+  # correction 67: mkdir_p the register's own dirname (File.open("a")
+  # does not create the directory; this exact lesson is forthgraph's
+  # correction 5, which the port failed to carry).
+  FileUtils.mkdir_p(File.dirname(path))
   entry = {
     "ts" => Time.now.utc.iso8601,
     "type" => type,            # "prereg" | "run" | "verdict" | "correction" | "note"

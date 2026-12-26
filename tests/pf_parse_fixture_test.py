@@ -7,7 +7,7 @@ run. Expected (hand-derived from the fixture below):
   adjacency_dupes=1 qual_name_divergence=1
 The fixture deliberately includes: a divergence case, a within-record
 dupe, an entry-combination QualifierReferredTo OUTSIDE
-AllowableQualifierList (must be structurally excluded), and multiple
+AllowableQualifiersList (must be structurally excluded), and multiple
 TreeNumbers per record."""
 import sys
 import tempfile
@@ -29,7 +29,7 @@ DESC = """<DescriptorRecordSet>
 <DescriptorName><String>Drug &amp; Agent One</String></DescriptorName>
 <TreeNumberList><TreeNumber>D01.001</TreeNumber>
 <TreeNumber>D01.001.500</TreeNumber></TreeNumberList>
-<AllowableQualifierList>
+<AllowableQualifiersList>
 <AllowableQualifier><QualifierReferredTo>
 <QualifierUI>Q000001</QualifierUI>
 <QualifierName><String>drug therapy</String></QualifierName>
@@ -38,12 +38,12 @@ DESC = """<DescriptorRecordSet>
 <QualifierUI>Q000002</QualifierUI>
 <QualifierName><String>contraindications</String></QualifierName>
 </QualifierReferredTo></AllowableQualifier>
-</AllowableQualifierList>
+</AllowableQualifiersList>
 </DescriptorRecord>
 <DescriptorRecord><DescriptorUI>D000002</DescriptorUI>
 <DescriptorName><String>Agent Two</String></DescriptorName>
 <TreeNumberList><TreeNumber>D02.999</TreeNumber></TreeNumberList>
-<AllowableQualifierList>
+<AllowableQualifiersList>
 <AllowableQualifier><QualifierReferredTo>
 <QualifierUI>Q000001</QualifierUI>
 <QualifierName><String>drug therapY</String></QualifierName>
@@ -52,7 +52,7 @@ DESC = """<DescriptorRecordSet>
 <QualifierUI>Q000001</QualifierUI>
 <QualifierName><String>drug therapy</String></QualifierName>
 </QualifierReferredTo></AllowableQualifier>
-</AllowableQualifierList>
+</AllowableQualifiersList>
 <Combination><QualifierReferredTo>
 <QualifierUI>Q000002</QualifierUI>
 <QualifierName><String>MUST NOT COUNT</String></QualifierName>
